@@ -1,0 +1,723 @@
+/* ============================================================
+   ChadUI — responsive.css
+   
+   HOW CSS RESPONSIVE WORKS — THE MENTAL MODEL:
+   ─────────────────────────────────────────────
+   ChadUI is MOBILE-FIRST.
+   
+   This means: you write base styles for the SMALLEST screen,
+   then use breakpoint prefixes to OVERRIDE as screens get bigger.
+   
+   Wrong way (desktop-first thinking):
+     Make it look great on desktop, then try to shrink it.
+     → You fight CSS the whole time. Pain.
+   
+   Right way (mobile-first):
+     Make it work on a 375px phone first.
+     Then enhance for tablet. Then enhance for desktop.
+     → You're always ADDING, never fighting.
+   
+   THE BREAKPOINTS:
+   ─────────────────
+   sm  → 640px  and up  (large phones, small tablets)
+   md  → 768px  and up  (tablets)
+   lg  → 1024px and up  (laptops)
+   xl  → 1280px and up  (desktops)
+   2xl → 1536px and up  (wide screens)
+   
+   USAGE PATTERN:
+   ───────────────
+   class="cd-stack-up cd-sm:side-by-side cd-lg:spread-out"
+   
+   Translation:
+     Default (phone): stack vertically
+     640px and up:    side by side
+     1024px and up:   spread out with space between
+   
+   PREFIX FORMAT: cd-{breakpoint}:{utility}
+   Example: cd-md:hidden, cd-lg:flex, cd-sm:text-center
+   
+   WHY @media (min-width) and NOT (max-width):
+   ────────────────────────────────────────────
+   min-width = "screen is AT LEAST this wide" = mobile-first ✓
+   max-width = "screen is AT MOST this wide" = desktop-first ✗
+   
+   You CAN mix them for "only at this size" ranges — see below.
+   ============================================================ */
+
+
+/* ============================================================
+   BREAKPOINT REFERENCE
+   ============================================================
+   
+   no prefix  → all screens (base, always applies)
+   cd-sm:     → @media (min-width: 640px)
+   cd-md:     → @media (min-width: 768px)
+   cd-lg:     → @media (min-width: 1024px)
+   cd-xl:     → @media (min-width: 1280px)
+   cd-2xl:    → @media (min-width: 1536px)
+   
+   RANGE modifiers (for "only on this screen size"):
+   cd-sm-only:  → min 640px  AND max 767px
+   cd-md-only:  → min 768px  AND max 1023px
+   cd-lg-only:  → min 1024px AND max 1279px
+   
+   SPECIAL:
+   cd-phone:    → max-width 639px (ONLY phones — use sparingly)
+   cd-touch:    → hover: none (touch devices)
+   cd-mouse:    → hover: hover (mouse/trackpad devices)
+   cd-print:    → print media
+   ============================================================ */
+
+
+/* ============================================================
+   BASE RESPONSIVE UTILITIES (no prefix — always active)
+   These are your starting point. Mobile styles go here.
+   ============================================================ */
+
+/* Container with responsive padding */
+.cd-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;    /* 16px on mobile */
+}
+
+
+/* ============================================================
+   SM BREAKPOINT — 640px and up
+   Large phones (iPhone Pro Max) and small tablets
+   ============================================================ */
+
+@media (min-width: 640px) {
+
+  /* Container gets more breathing room */
+  .cd-container { padding-inline: 1.5rem; }
+
+  /* --- Display --- */
+  .cd-sm\:block        { display: block; }
+  .cd-sm\:inline       { display: inline; }
+  .cd-sm\:inline-block { display: inline-block; }
+  .cd-sm\:flex         { display: flex; }
+  .cd-sm\:inline-flex  { display: inline-flex; }
+  .cd-sm\:grid         { display: grid; }
+  .cd-sm\:hidden       { display: none; }
+
+  /* --- Flex direction --- */
+  .cd-sm\:flex-row     { flex-direction: row; }
+  .cd-sm\:flex-col     { flex-direction: column; }
+  .cd-sm\:flex-wrap    { flex-wrap: wrap; }
+  .cd-sm\:flex-nowrap  { flex-wrap: nowrap; }
+
+  /* --- Flex shortcuts --- */
+  .cd-sm\:side-by-side { display: flex; align-items: center; }
+  .cd-sm\:stack-up     { display: flex; flex-direction: column; }
+  .cd-sm\:center-it    { display: flex; align-items: center; justify-content: center; }
+  .cd-sm\:spread-out   { display: flex; align-items: center; justify-content: space-between; }
+
+  /* --- Justify & align --- */
+  .cd-sm\:justify-start   { justify-content: flex-start; }
+  .cd-sm\:justify-end     { justify-content: flex-end; }
+  .cd-sm\:justify-center  { justify-content: center; }
+  .cd-sm\:justify-between { justify-content: space-between; }
+  .cd-sm\:justify-evenly  { justify-content: space-evenly; }
+  .cd-sm\:items-start     { align-items: flex-start; }
+  .cd-sm\:items-center    { align-items: center; }
+  .cd-sm\:items-end       { align-items: flex-end; }
+  .cd-sm\:items-stretch   { align-items: stretch; }
+
+  /* --- Grid --- */
+  .cd-sm\:grid-1    { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .cd-sm\:grid-2    { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cd-sm\:grid-3    { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cd-sm\:grid-4    { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cd-sm\:grid-auto { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+  /* --- Sizing --- */
+  .cd-sm\:w-full    { width: 100%; }
+  .cd-sm\:w-auto    { width: auto; }
+  .cd-sm\:w-half    { width: 50%; }
+  .cd-sm\:w-third   { width: 33.333%; }
+  .cd-sm\:w-quarter { width: 25%; }
+  .cd-sm\:h-auto    { height: auto; }
+  .cd-sm\:h-screen  { height: 100vh; }
+  .cd-sm\:flex-1    { flex: 1; }
+  .cd-sm\:flex-none { flex: none; }
+  .cd-sm\:shrink-0  { flex-shrink: 0; }
+
+  /* --- Spacing --- */
+  .cd-sm\:p-0   { padding: 0; }
+  .cd-sm\:p-2   { padding: 0.5rem; }
+  .cd-sm\:p-3   { padding: 0.75rem; }
+  .cd-sm\:p-4   { padding: 1rem; }
+  .cd-sm\:p-6   { padding: 1.5rem; }
+  .cd-sm\:p-8   { padding: 2rem; }
+  .cd-sm\:p-10  { padding: 2.5rem; }
+  .cd-sm\:p-12  { padding: 3rem; }
+  .cd-sm\:px-4  { padding-inline: 1rem; }
+  .cd-sm\:px-6  { padding-inline: 1.5rem; }
+  .cd-sm\:px-8  { padding-inline: 2rem; }
+  .cd-sm\:py-4  { padding-block: 1rem; }
+  .cd-sm\:py-6  { padding-block: 1.5rem; }
+  .cd-sm\:py-8  { padding-block: 2rem; }
+  .cd-sm\:py-12 { padding-block: 3rem; }
+  .cd-sm\:py-16 { padding-block: 4rem; }
+  .cd-sm\:m-0   { margin: 0; }
+  .cd-sm\:m-auto { margin: auto; }
+  .cd-sm\:mx-auto { margin-inline: auto; }
+  .cd-sm\:mt-0  { margin-top: 0; }
+  .cd-sm\:mt-4  { margin-top: 1rem; }
+  .cd-sm\:mt-8  { margin-top: 2rem; }
+  .cd-sm\:mb-4  { margin-bottom: 1rem; }
+  .cd-sm\:mb-8  { margin-bottom: 2rem; }
+  .cd-sm\:gap-2 { gap: 0.5rem; }
+  .cd-sm\:gap-3 { gap: 0.75rem; }
+  .cd-sm\:gap-4 { gap: 1rem; }
+  .cd-sm\:gap-6 { gap: 1.5rem; }
+  .cd-sm\:gap-8 { gap: 2rem; }
+
+  /* --- Typography --- */
+  .cd-sm\:text-xs    { font-size: 0.75rem; }
+  .cd-sm\:text-sm    { font-size: 0.875rem; }
+  .cd-sm\:text-base  { font-size: 1rem; }
+  .cd-sm\:text-lg    { font-size: 1.125rem; }
+  .cd-sm\:text-xl    { font-size: 1.25rem; }
+  .cd-sm\:text-2xl   { font-size: 1.5rem; }
+  .cd-sm\:text-3xl   { font-size: clamp(1.5rem, 3vw, 1.875rem); }
+  .cd-sm\:text-4xl   { font-size: clamp(1.875rem, 4vw, 2.25rem); }
+  .cd-sm\:text-5xl   { font-size: clamp(2.25rem, 5vw, 3rem); }
+  .cd-sm\:text-chad  { font-size: clamp(3rem, 8vw, 5rem); }
+  .cd-sm\:text-left   { text-align: left; }
+  .cd-sm\:text-center { text-align: center; }
+  .cd-sm\:text-right  { text-align: right; }
+  .cd-sm\:font-normal   { font-weight: 400; }
+  .cd-sm\:font-medium   { font-weight: 500; }
+  .cd-sm\:font-semibold { font-weight: 600; }
+  .cd-sm\:font-bold     { font-weight: 700; }
+  .cd-sm\:truncate      { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* --- Position --- */
+  .cd-sm\:static   { position: static; }
+  .cd-sm\:relative { position: relative; }
+  .cd-sm\:absolute { position: absolute; }
+  .cd-sm\:fixed    { position: fixed; }
+  .cd-sm\:sticky   { position: sticky; }
+
+  /* --- Overflow --- */
+  .cd-sm\:overflow-hidden  { overflow: hidden; }
+  .cd-sm\:overflow-auto    { overflow: auto; }
+  .cd-sm\:overflow-visible { overflow: visible; }
+
+  /* --- Border radius --- */
+  .cd-sm\:rounded-none { border-radius: 0; }
+  .cd-sm\:rounded      { border-radius: 0.375rem; }
+  .cd-sm\:rounded-lg   { border-radius: 0.5rem; }
+  .cd-sm\:rounded-xl   { border-radius: 0.75rem; }
+  .cd-sm\:rounded-2xl  { border-radius: 1rem; }
+  .cd-sm\:rounded-full { border-radius: 9999px; }
+
+  /* --- Max widths --- */
+  .cd-sm\:max-w-sm   { max-width: 24rem; }
+  .cd-sm\:max-w-md   { max-width: 28rem; }
+  .cd-sm\:max-w-lg   { max-width: 32rem; }
+  .cd-sm\:max-w-xl   { max-width: 36rem; }
+  .cd-sm\:max-w-2xl  { max-width: 42rem; }
+  .cd-sm\:max-w-3xl  { max-width: 48rem; }
+  .cd-sm\:max-w-full { max-width: 100%; }
+}
+
+
+/* ============================================================
+   MD BREAKPOINT — 768px and up
+   Tablets (iPad, etc.)
+   ============================================================ */
+
+@media (min-width: 768px) {
+
+  .cd-container { padding-inline: 2rem; }
+
+  /* --- Display --- */
+  .cd-md\:block        { display: block; }
+  .cd-md\:inline       { display: inline; }
+  .cd-md\:inline-block { display: inline-block; }
+  .cd-md\:flex         { display: flex; }
+  .cd-md\:inline-flex  { display: inline-flex; }
+  .cd-md\:grid         { display: grid; }
+  .cd-md\:hidden       { display: none; }
+
+  /* --- Flex shortcuts --- */
+  .cd-md\:flex-row     { flex-direction: row; }
+  .cd-md\:flex-col     { flex-direction: column; }
+  .cd-md\:flex-wrap    { flex-wrap: wrap; }
+  .cd-md\:side-by-side { display: flex; align-items: center; }
+  .cd-md\:stack-up     { display: flex; flex-direction: column; }
+  .cd-md\:center-it    { display: flex; align-items: center; justify-content: center; }
+  .cd-md\:spread-out   { display: flex; align-items: center; justify-content: space-between; }
+
+  /* --- Justify & align --- */
+  .cd-md\:justify-start   { justify-content: flex-start; }
+  .cd-md\:justify-end     { justify-content: flex-end; }
+  .cd-md\:justify-center  { justify-content: center; }
+  .cd-md\:justify-between { justify-content: space-between; }
+  .cd-md\:justify-evenly  { justify-content: space-evenly; }
+  .cd-md\:items-start     { align-items: flex-start; }
+  .cd-md\:items-center    { align-items: center; }
+  .cd-md\:items-end       { align-items: flex-end; }
+  .cd-md\:items-stretch   { align-items: stretch; }
+
+  /* --- Grid --- */
+  .cd-md\:grid-1    { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .cd-md\:grid-2    { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cd-md\:grid-3    { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cd-md\:grid-4    { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cd-md\:grid-5    { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cd-md\:grid-6    { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cd-md\:grid-auto { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+
+  /* --- Sizing --- */
+  .cd-md\:w-full    { width: 100%; }
+  .cd-md\:w-auto    { width: auto; }
+  .cd-md\:w-half    { width: 50%; }
+  .cd-md\:w-third   { width: 33.333%; }
+  .cd-md\:w-quarter { width: 25%; }
+  .cd-md\:w-screen  { width: 100vw; }
+  .cd-md\:h-auto    { height: auto; }
+  .cd-md\:h-screen  { height: 100vh; }
+  .cd-md\:h-full    { height: 100%; }
+  .cd-md\:flex-1    { flex: 1; }
+  .cd-md\:flex-none { flex: none; }
+  .cd-md\:shrink-0  { flex-shrink: 0; }
+  .cd-md\:grow      { flex-grow: 1; }
+
+  /* --- Spacing --- */
+  .cd-md\:p-0   { padding: 0; }
+  .cd-md\:p-4   { padding: 1rem; }
+  .cd-md\:p-6   { padding: 1.5rem; }
+  .cd-md\:p-8   { padding: 2rem; }
+  .cd-md\:p-10  { padding: 2.5rem; }
+  .cd-md\:p-12  { padding: 3rem; }
+  .cd-md\:p-16  { padding: 4rem; }
+  .cd-md\:px-4  { padding-inline: 1rem; }
+  .cd-md\:px-6  { padding-inline: 1.5rem; }
+  .cd-md\:px-8  { padding-inline: 2rem; }
+  .cd-md\:px-12 { padding-inline: 3rem; }
+  .cd-md\:py-4  { padding-block: 1rem; }
+  .cd-md\:py-6  { padding-block: 1.5rem; }
+  .cd-md\:py-8  { padding-block: 2rem; }
+  .cd-md\:py-12 { padding-block: 3rem; }
+  .cd-md\:py-16 { padding-block: 4rem; }
+  .cd-md\:py-20 { padding-block: 5rem; }
+  .cd-md\:py-24 { padding-block: 6rem; }
+  .cd-md\:m-auto  { margin: auto; }
+  .cd-md\:mx-auto { margin-inline: auto; }
+  .cd-md\:mt-0  { margin-top: 0; }
+  .cd-md\:mt-4  { margin-top: 1rem; }
+  .cd-md\:mt-8  { margin-top: 2rem; }
+  .cd-md\:mb-0  { margin-bottom: 0; }
+  .cd-md\:mb-4  { margin-bottom: 1rem; }
+  .cd-md\:mb-8  { margin-bottom: 2rem; }
+  .cd-md\:gap-3 { gap: 0.75rem; }
+  .cd-md\:gap-4 { gap: 1rem; }
+  .cd-md\:gap-6 { gap: 1.5rem; }
+  .cd-md\:gap-8 { gap: 2rem; }
+  .cd-md\:gap-10 { gap: 2.5rem; }
+  .cd-md\:gap-12 { gap: 3rem; }
+
+  /* --- Typography --- */
+  .cd-md\:text-xs    { font-size: 0.75rem; }
+  .cd-md\:text-sm    { font-size: 0.875rem; }
+  .cd-md\:text-base  { font-size: 1rem; }
+  .cd-md\:text-lg    { font-size: 1.125rem; }
+  .cd-md\:text-xl    { font-size: 1.25rem; }
+  .cd-md\:text-2xl   { font-size: 1.5rem; }
+  .cd-md\:text-3xl   { font-size: clamp(1.5rem, 3vw, 1.875rem); }
+  .cd-md\:text-4xl   { font-size: clamp(1.875rem, 4vw, 2.25rem); }
+  .cd-md\:text-5xl   { font-size: clamp(2.25rem, 5vw, 3rem); }
+  .cd-md\:text-chad  { font-size: clamp(3rem, 8vw, 5rem); }
+  .cd-md\:text-left   { text-align: left; }
+  .cd-md\:text-center { text-align: center; }
+  .cd-md\:text-right  { text-align: right; }
+  .cd-md\:font-normal   { font-weight: 400; }
+  .cd-md\:font-medium   { font-weight: 500; }
+  .cd-md\:font-semibold { font-weight: 600; }
+  .cd-md\:font-bold     { font-weight: 700; }
+  .cd-md\:leading-tight   { line-height: 1.25; }
+  .cd-md\:leading-normal  { line-height: 1.5; }
+  .cd-md\:leading-relaxed { line-height: 1.625; }
+  .cd-md\:truncate        { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cd-md\:text-nowrap     { white-space: nowrap; }
+
+  /* --- Position --- */
+  .cd-md\:static   { position: static; }
+  .cd-md\:relative { position: relative; }
+  .cd-md\:absolute { position: absolute; }
+  .cd-md\:sticky   { position: sticky; }
+
+  /* --- Border radius --- */
+  .cd-md\:rounded-none { border-radius: 0; }
+  .cd-md\:rounded      { border-radius: 0.375rem; }
+  .cd-md\:rounded-lg   { border-radius: 0.5rem; }
+  .cd-md\:rounded-xl   { border-radius: 0.75rem; }
+  .cd-md\:rounded-2xl  { border-radius: 1rem; }
+  .cd-md\:rounded-3xl  { border-radius: 1.5rem; }
+  .cd-md\:rounded-full { border-radius: 9999px; }
+
+  /* --- Max widths --- */
+  .cd-md\:max-w-md   { max-width: 28rem; }
+  .cd-md\:max-w-lg   { max-width: 32rem; }
+  .cd-md\:max-w-xl   { max-width: 36rem; }
+  .cd-md\:max-w-2xl  { max-width: 42rem; }
+  .cd-md\:max-w-3xl  { max-width: 48rem; }
+  .cd-md\:max-w-4xl  { max-width: 56rem; }
+  .cd-md\:max-w-5xl  { max-width: 64rem; }
+  .cd-md\:max-w-full { max-width: 100%; }
+
+  /* --- Misc --- */
+  .cd-md\:overflow-hidden  { overflow: hidden; }
+  .cd-md\:overflow-auto    { overflow: auto; }
+  .cd-md\:border-0 { border: none; }
+  .cd-md\:shadow   { box-shadow: 0 4px 6px rgba(0,0,0,0.07); }
+  .cd-md\:shadow-lg { box-shadow: 0 10px 15px rgba(0,0,0,0.08); }
+  .cd-md\:opacity-100 { opacity: 1; }
+}
+
+
+/* ============================================================
+   LG BREAKPOINT — 1024px and up
+   Laptops and small desktops
+   ============================================================ */
+
+@media (min-width: 1024px) {
+
+  .cd-container { padding-inline: 2rem; max-width: 72rem; }
+
+  /* --- Display --- */
+  .cd-lg\:block        { display: block; }
+  .cd-lg\:inline       { display: inline; }
+  .cd-lg\:inline-block { display: inline-block; }
+  .cd-lg\:flex         { display: flex; }
+  .cd-lg\:inline-flex  { display: inline-flex; }
+  .cd-lg\:grid         { display: grid; }
+  .cd-lg\:hidden       { display: none; }
+
+  /* --- Flex shortcuts --- */
+  .cd-lg\:flex-row     { flex-direction: row; }
+  .cd-lg\:flex-col     { flex-direction: column; }
+  .cd-lg\:flex-wrap    { flex-wrap: wrap; }
+  .cd-lg\:side-by-side { display: flex; align-items: center; }
+  .cd-lg\:stack-up     { display: flex; flex-direction: column; }
+  .cd-lg\:center-it    { display: flex; align-items: center; justify-content: center; }
+  .cd-lg\:spread-out   { display: flex; align-items: center; justify-content: space-between; }
+
+  /* --- Justify & align --- */
+  .cd-lg\:justify-start   { justify-content: flex-start; }
+  .cd-lg\:justify-end     { justify-content: flex-end; }
+  .cd-lg\:justify-center  { justify-content: center; }
+  .cd-lg\:justify-between { justify-content: space-between; }
+  .cd-lg\:items-start     { align-items: flex-start; }
+  .cd-lg\:items-center    { align-items: center; }
+  .cd-lg\:items-end       { align-items: flex-end; }
+  .cd-lg\:items-stretch   { align-items: stretch; }
+
+  /* --- Grid --- */
+  .cd-lg\:grid-1    { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .cd-lg\:grid-2    { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cd-lg\:grid-3    { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cd-lg\:grid-4    { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cd-lg\:grid-5    { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cd-lg\:grid-6    { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cd-lg\:grid-auto { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .cd-lg\:col-span-2 { grid-column: span 2; }
+  .cd-lg\:col-span-3 { grid-column: span 3; }
+
+  /* --- Sizing --- */
+  .cd-lg\:w-full    { width: 100%; }
+  .cd-lg\:w-auto    { width: auto; }
+  .cd-lg\:w-half    { width: 50%; }
+  .cd-lg\:w-third   { width: 33.333%; }
+  .cd-lg\:w-quarter { width: 25%; }
+  .cd-lg\:w-fifth   { width: 20%; }
+  .cd-lg\:w-2thirds { width: 66.666%; }
+  .cd-lg\:w-3quarters { width: 75%; }
+  .cd-lg\:h-auto    { height: auto; }
+  .cd-lg\:h-screen  { height: 100vh; }
+  .cd-lg\:h-full    { height: 100%; }
+  .cd-lg\:flex-1    { flex: 1; }
+  .cd-lg\:flex-none { flex: none; }
+
+  /* --- Spacing --- */
+  .cd-lg\:p-0   { padding: 0; }
+  .cd-lg\:p-4   { padding: 1rem; }
+  .cd-lg\:p-6   { padding: 1.5rem; }
+  .cd-lg\:p-8   { padding: 2rem; }
+  .cd-lg\:p-10  { padding: 2.5rem; }
+  .cd-lg\:p-12  { padding: 3rem; }
+  .cd-lg\:p-16  { padding: 4rem; }
+  .cd-lg\:p-20  { padding: 5rem; }
+  .cd-lg\:px-6  { padding-inline: 1.5rem; }
+  .cd-lg\:px-8  { padding-inline: 2rem; }
+  .cd-lg\:px-12 { padding-inline: 3rem; }
+  .cd-lg\:px-16 { padding-inline: 4rem; }
+  .cd-lg\:py-6  { padding-block: 1.5rem; }
+  .cd-lg\:py-8  { padding-block: 2rem; }
+  .cd-lg\:py-12 { padding-block: 3rem; }
+  .cd-lg\:py-16 { padding-block: 4rem; }
+  .cd-lg\:py-20 { padding-block: 5rem; }
+  .cd-lg\:py-24 { padding-block: 6rem; }
+  .cd-lg\:m-auto  { margin: auto; }
+  .cd-lg\:mx-auto { margin-inline: auto; }
+  .cd-lg\:mt-0  { margin-top: 0; }
+  .cd-lg\:mt-8  { margin-top: 2rem; }
+  .cd-lg\:mb-0  { margin-bottom: 0; }
+  .cd-lg\:mb-8  { margin-bottom: 2rem; }
+  .cd-lg\:gap-4  { gap: 1rem; }
+  .cd-lg\:gap-6  { gap: 1.5rem; }
+  .cd-lg\:gap-8  { gap: 2rem; }
+  .cd-lg\:gap-10 { gap: 2.5rem; }
+  .cd-lg\:gap-12 { gap: 3rem; }
+  .cd-lg\:gap-16 { gap: 4rem; }
+
+  /* --- Typography --- */
+  .cd-lg\:text-sm    { font-size: 0.875rem; }
+  .cd-lg\:text-base  { font-size: 1rem; }
+  .cd-lg\:text-lg    { font-size: 1.125rem; }
+  .cd-lg\:text-xl    { font-size: 1.25rem; }
+  .cd-lg\:text-2xl   { font-size: 1.5rem; }
+  .cd-lg\:text-3xl   { font-size: clamp(1.5rem, 3vw, 1.875rem); }
+  .cd-lg\:text-4xl   { font-size: clamp(1.875rem, 4vw, 2.25rem); }
+  .cd-lg\:text-5xl   { font-size: clamp(2.25rem, 5vw, 3rem); }
+  .cd-lg\:text-chad  { font-size: clamp(3rem, 8vw, 5rem); }
+  .cd-lg\:text-left   { text-align: left; }
+  .cd-lg\:text-center { text-align: center; }
+  .cd-lg\:text-right  { text-align: right; }
+  .cd-lg\:font-normal   { font-weight: 400; }
+  .cd-lg\:font-medium   { font-weight: 500; }
+  .cd-lg\:font-semibold { font-weight: 600; }
+  .cd-lg\:font-bold     { font-weight: 700; }
+  .cd-lg\:leading-tight   { line-height: 1.25; }
+  .cd-lg\:leading-normal  { line-height: 1.5; }
+  .cd-lg\:leading-relaxed { line-height: 1.625; }
+
+  /* --- Position --- */
+  .cd-lg\:static   { position: static; }
+  .cd-lg\:relative { position: relative; }
+  .cd-lg\:absolute { position: absolute; }
+  .cd-lg\:sticky   { position: sticky; }
+
+  /* --- Border radius --- */
+  .cd-lg\:rounded-none { border-radius: 0; }
+  .cd-lg\:rounded      { border-radius: 0.375rem; }
+  .cd-lg\:rounded-lg   { border-radius: 0.5rem; }
+  .cd-lg\:rounded-xl   { border-radius: 0.75rem; }
+  .cd-lg\:rounded-2xl  { border-radius: 1rem; }
+  .cd-lg\:rounded-3xl  { border-radius: 1.5rem; }
+  .cd-lg\:rounded-full { border-radius: 9999px; }
+
+  /* --- Max widths --- */
+  .cd-lg\:max-w-xl   { max-width: 36rem; }
+  .cd-lg\:max-w-2xl  { max-width: 42rem; }
+  .cd-lg\:max-w-3xl  { max-width: 48rem; }
+  .cd-lg\:max-w-4xl  { max-width: 56rem; }
+  .cd-lg\:max-w-5xl  { max-width: 64rem; }
+  .cd-lg\:max-w-6xl  { max-width: 72rem; }
+  .cd-lg\:max-w-full { max-width: 100%; }
+
+  /* --- Misc --- */
+  .cd-lg\:overflow-hidden { overflow: hidden; }
+  .cd-lg\:border-0 { border: none; }
+  .cd-lg\:shadow-none { box-shadow: none; }
+  .cd-lg\:shadow    { box-shadow: 0 4px 6px rgba(0,0,0,0.07); }
+  .cd-lg\:shadow-lg { box-shadow: 0 10px 15px rgba(0,0,0,0.08); }
+  .cd-lg\:shadow-xl { box-shadow: 0 20px 25px rgba(0,0,0,0.10); }
+}
+
+
+/* ============================================================
+   XL BREAKPOINT — 1280px and up
+   Wide desktops
+   ============================================================ */
+
+@media (min-width: 1280px) {
+
+  .cd-container { max-width: 80rem; }
+
+  .cd-xl\:block   { display: block; }
+  .cd-xl\:flex    { display: flex; }
+  .cd-xl\:grid    { display: grid; }
+  .cd-xl\:hidden  { display: none; }
+  .cd-xl\:grid-2  { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cd-xl\:grid-3  { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cd-xl\:grid-4  { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cd-xl\:grid-5  { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cd-xl\:grid-6  { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cd-xl\:side-by-side { display: flex; align-items: center; }
+  .cd-xl\:spread-out   { display: flex; align-items: center; justify-content: space-between; }
+  .cd-xl\:w-half    { width: 50%; }
+  .cd-xl\:w-third   { width: 33.333%; }
+  .cd-xl\:w-quarter { width: 25%; }
+  .cd-xl\:w-fifth   { width: 20%; }
+  .cd-xl\:p-8   { padding: 2rem; }
+  .cd-xl\:p-12  { padding: 3rem; }
+  .cd-xl\:p-16  { padding: 4rem; }
+  .cd-xl\:px-16 { padding-inline: 4rem; }
+  .cd-xl\:py-16 { padding-block: 4rem; }
+  .cd-xl\:py-24 { padding-block: 6rem; }
+  .cd-xl\:gap-8  { gap: 2rem; }
+  .cd-xl\:gap-12 { gap: 3rem; }
+  .cd-xl\:gap-16 { gap: 4rem; }
+  .cd-xl\:text-4xl  { font-size: clamp(1.875rem, 4vw, 2.25rem); }
+  .cd-xl\:text-5xl  { font-size: clamp(2.25rem, 5vw, 3rem); }
+  .cd-xl\:text-chad { font-size: clamp(3rem, 8vw, 5rem); }
+  .cd-xl\:max-w-5xl { max-width: 64rem; }
+  .cd-xl\:max-w-6xl { max-width: 72rem; }
+  .cd-xl\:max-w-7xl { max-width: 80rem; }
+}
+
+
+/* ============================================================
+   2XL BREAKPOINT — 1536px and up
+   Ultra-wide displays
+   ============================================================ */
+
+@media (min-width: 1536px) {
+
+  .cd-container { max-width: 90rem; padding-inline: 3rem; }
+
+  .cd-2xl\:block  { display: block; }
+  .cd-2xl\:flex   { display: flex; }
+  .cd-2xl\:grid   { display: grid; }
+  .cd-2xl\:hidden { display: none; }
+  .cd-2xl\:grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cd-2xl\:grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cd-2xl\:grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cd-2xl\:gap-16 { gap: 4rem; }
+  .cd-2xl\:p-16   { padding: 4rem; }
+  .cd-2xl\:py-32  { padding-block: 8rem; }
+  .cd-2xl\:max-w-7xl { max-width: 80rem; }
+  .cd-2xl\:max-w-8xl { max-width: 96rem; }
+}
+
+
+/* ============================================================
+   PHONE ONLY — max-width 639px
+   Use sparingly. Prefer mobile-first approach above.
+   But sometimes you need "ONLY on phone, not anywhere else."
+   ============================================================ */
+
+@media (max-width: 639px) {
+  .cd-phone\:hidden       { display: none; }
+  .cd-phone\:block        { display: block; }
+  .cd-phone\:flex         { display: flex; }
+  .cd-phone\:stack-up     { display: flex; flex-direction: column; }
+  .cd-phone\:w-full       { width: 100%; }
+  .cd-phone\:text-center  { text-align: center; }
+  .cd-phone\:text-left    { text-align: left; }
+  .cd-phone\:text-sm      { font-size: 0.875rem; }
+  .cd-phone\:text-base    { font-size: 1rem; }
+  .cd-phone\:text-lg      { font-size: 1.125rem; }
+  .cd-phone\:text-2xl     { font-size: 1.5rem; }
+  .cd-phone\:p-3          { padding: 0.75rem; }
+  .cd-phone\:p-4          { padding: 1rem; }
+  .cd-phone\:px-4         { padding-inline: 1rem; }
+  .cd-phone\:py-8         { padding-block: 2rem; }
+  .cd-phone\:gap-3        { gap: 0.75rem; }
+  .cd-phone\:gap-4        { gap: 1rem; }
+  .cd-phone\:rounded-none { border-radius: 0; }
+  .cd-phone\:border-0     { border: none; }
+  .cd-phone\:overflow-hidden { overflow: hidden; }
+}
+
+
+/* ============================================================
+   RANGE BREAKPOINTS — "only at this size"
+   For fine-grained control between two breakpoints.
+   ============================================================ */
+
+/* SM only — between 640px and 767px */
+@media (min-width: 640px) and (max-width: 767px) {
+  .cd-sm-only\:hidden { display: none; }
+  .cd-sm-only\:block  { display: block; }
+  .cd-sm-only\:flex   { display: flex; }
+  .cd-sm-only\:grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* MD only — between 768px and 1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .cd-md-only\:hidden { display: none; }
+  .cd-md-only\:block  { display: block; }
+  .cd-md-only\:flex   { display: flex; }
+  .cd-md-only\:grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cd-md-only\:grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* LG only — between 1024px and 1279px */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .cd-lg-only\:hidden { display: none; }
+  .cd-lg-only\:block  { display: block; }
+  .cd-lg-only\:grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cd-lg-only\:grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+
+/* ============================================================
+   DEVICE-CAPABILITY BREAKPOINTS
+   These detect HOW the user interacts, not screen size.
+   ============================================================ */
+
+/* Touch devices — no hover support (phones, tablets) */
+@media (hover: none) and (pointer: coarse) {
+  .cd-touch\:hidden { display: none; }
+  .cd-touch\:block  { display: block; }
+
+  /* Make tap targets bigger on touch — minimum 44px */
+  .cd-touch\:tap-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Mouse/trackpad devices — have hover support */
+@media (hover: hover) and (pointer: fine) {
+  .cd-mouse\:hidden { display: none; }
+  .cd-mouse\:block  { display: block; }
+}
+
+/* Print styles */
+@media print {
+  .cd-print\:hidden  { display: none !important; }
+  .cd-print\:block   { display: block !important; }
+  .cd-print\:no-shadow { box-shadow: none !important; }
+  .cd-print\:text-black { color: #000 !important; }
+  .cd-print\:bg-white   { background-color: #fff !important; }
+
+  /* Good defaults for printing */
+  .cd-print\:break-before { break-before: page; }
+  .cd-print\:break-after  { break-after: page; }
+  .cd-print\:no-break     { break-inside: avoid; }
+}
+
+/* Reduced motion — always respect this */
+@media (prefers-reduced-motion: reduce) {
+  .cd-motion-safe\:animate-none {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Reduced motion safe — ONLY animate when user allows it */
+@media (prefers-reduced-motion: no-preference) {
+  .cd-motion-safe\:fade-in { animation: cd-fade-in 0.3s ease both; }
+  .cd-motion-safe\:slide-up { animation: cd-slide-up 0.35s ease both; }
+}
+
+/* Dark mode utilities (for manual overrides) */
+@media (prefers-color-scheme: dark) {
+  .cd-dark\:hidden  { display: none; }
+  .cd-dark\:block   { display: block; }
+  .cd-dark\:flex    { display: flex; }
+  .cd-dark\:text-white { color: #fff; }
+  .cd-dark\:text-black { color: #000; }
+  .cd-dark\:bg-transparent { background: transparent; }
+  .cd-dark\:border-0 { border: none; }
+  .cd-dark\:shadow-none { box-shadow: none; }
+  .cd-dark\:opacity-80  { opacity: 0.8; }
+}

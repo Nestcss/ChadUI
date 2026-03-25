@@ -1,0 +1,833 @@
+/* ============================================================
+   ChadUI v0.1.0 — The framework that actually makes sense
+   https://github.com/you/chadui
+   ============================================================ */
+
+
+/* ============================================================
+   1. CSS CUSTOM PROPERTIES (variables)
+   These are like variables in any language.
+   --variable-name: value;
+   You USE them with: var(--variable-name)
+   They live inside :root which means "the whole document"
+   ============================================================ */
+
+
+
+:root {
+
+  /* --- SPACING SCALE ---
+     Think of this as a ruler. Every step doubles roughly.
+     1rem = 16px by default in all browsers               */
+  --cd-space-1:  0.25rem;   /* 4px  — tiny gap            */
+  --cd-space-2:  0.5rem;    /* 8px  — small gap           */
+  --cd-space-3:  0.75rem;   /* 12px — default inner pad   */
+  --cd-space-4:  1rem;      /* 16px — standard gap        */
+  --cd-space-5:  1.25rem;   /* 20px                       */
+  --cd-space-6:  1.5rem;    /* 24px — breathe             */
+  --cd-space-8:  2rem;      /* 32px — section gap         */
+  --cd-space-10: 2.5rem;    /* 40px                       */
+  --cd-space-12: 3rem;      /* 48px                       */
+  --cd-space-16: 4rem;      /* 64px — hero spacing        */
+  --cd-space-20: 5rem;      /* 80px                       */
+  --cd-space-24: 6rem;      /* 96px                       */
+
+  /* --- FONT SIZES ---
+     clamp(min, preferred, max) = fluid scaling
+     It means: "never smaller than min, never bigger than max,
+     scale with the viewport in between"                    */
+  --cd-text-xs:   0.75rem;              /* 12px             */
+  --cd-text-sm:   0.875rem;             /* 14px             */
+  --cd-text-base: 1rem;                 /* 16px — default   */
+  --cd-text-lg:   1.125rem;             /* 18px             */
+  --cd-text-xl:   1.25rem;              /* 20px             */
+  --cd-text-2xl:  1.5rem;              /* 24px             */
+  --cd-text-3xl:  clamp(1.5rem, 3vw, 1.875rem);   /* ~30px */
+  --cd-text-4xl:  clamp(1.875rem, 4vw, 2.25rem);  /* ~36px */
+  --cd-text-5xl:  clamp(2.25rem, 5vw, 3rem);      /* ~48px */
+  --cd-text-chad: clamp(3rem, 8vw, 5rem);          /* HUGE  */
+
+  /* --- FONT WEIGHTS --- */
+  --cd-weight-thin:     100;
+  --cd-weight-light:    300;
+  --cd-weight-normal:   400;
+  --cd-weight-medium:   500;
+  --cd-weight-semibold: 600;
+  --cd-weight-bold:     700;
+  --cd-weight-black:    900;
+
+  /* --- LINE HEIGHTS --- */
+  --cd-leading-tight:  1.25;
+  --cd-leading-snug:   1.375;
+  --cd-leading-normal: 1.5;
+  --cd-leading-relaxed:1.625;
+  --cd-leading-loose:  2;
+
+  /* --- BORDER RADIUS ---
+     How round the corners are                             */
+  --cd-radius-none: 0;
+  --cd-radius-sm:   0.125rem;   /* 2px                    */
+  --cd-radius-md:   0.375rem;   /* 6px                    */
+  --cd-radius-lg:   0.5rem;     /* 8px                    */
+  --cd-radius-xl:   0.75rem;    /* 12px                   */
+  --cd-radius-2xl:  1rem;       /* 16px                   */
+  --cd-radius-3xl:  1.5rem;     /* 24px                   */
+  --cd-radius-full: 9999px;     /* pill / circle          */
+
+  /* --- SHADOWS --- */
+  --cd-shadow-sm:  0 1px 2px rgba(0,0,0,0.05);
+  --cd-shadow-md:  0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.05);
+  --cd-shadow-lg:  0 10px 15px rgba(0,0,0,0.08), 0 4px 6px rgba(0,0,0,0.04);
+  --cd-shadow-xl:  0 20px 25px rgba(0,0,0,0.1), 0 10px 10px rgba(0,0,0,0.04);
+  --cd-shadow-none:none;
+
+  /* --- TRANSITIONS ---
+     duration + easing — controls how fast & smooth things move */
+  --cd-transition-fast:   all 0.1s ease;
+  --cd-transition-base:   all 0.2s ease;
+  --cd-transition-slow:   all 0.35s ease;
+  --cd-transition-bounce: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- Z-INDEX SCALE ---
+     Controls what's "on top" of what. Higher = more on top */
+  --cd-z-below:   -1;
+  --cd-z-base:     0;
+  --cd-z-raised:   10;
+  --cd-z-dropdown: 100;
+  --cd-z-sticky:   200;
+  --cd-z-overlay:  300;
+  --cd-z-modal:    400;
+  --cd-z-toast:    500;
+  --cd-z-tooltip:  600;
+
+  /* --- BREAKPOINTS (used in JS too) --- */
+  --cd-screen-sm:  640px;
+  --cd-screen-md:  768px;
+  --cd-screen-lg:  1024px;
+  --cd-screen-xl:  1280px;
+  --cd-screen-2xl: 1536px;
+
+  /* --- MAX WIDTHS --- */
+  --cd-max-xs:   20rem;    /* 320px  */
+  --cd-max-sm:   24rem;    /* 384px  */
+  --cd-max-md:   28rem;    /* 448px  */
+  --cd-max-lg:   32rem;    /* 512px  */
+  --cd-max-xl:   36rem;    /* 576px  */
+  --cd-max-2xl:  42rem;    /* 672px  */
+  --cd-max-3xl:  48rem;    /* 768px  */
+  --cd-max-4xl:  56rem;    /* 896px  */
+  --cd-max-5xl:  64rem;    /* 1024px */
+  --cd-max-6xl:  72rem;    /* 1152px */
+  --cd-max-full: 100%;
+
+  /* --- SEMANTIC COLORS (light mode default) ---
+     These flip automatically in dark mode below          */
+  --cd-color-bg:         #ffffff;
+  --cd-color-bg-subtle:  #f8fafc;
+  --cd-color-bg-muted:   #f1f5f9;
+  --cd-color-surface:    #ffffff;
+  --cd-color-border:     #e2e8f0;
+  --cd-color-border-strong: #cbd5e1;
+  --cd-color-text:       #0f172a;
+  --cd-color-text-muted: #64748b;
+  --cd-color-text-faint: #94a3b8;
+  --cd-color-primary:    #3b82f6;
+  --cd-color-primary-hover: #2563eb;
+  --cd-color-danger:     #ef4444;
+  --cd-color-success:    #22c55e;
+  --cd-color-warning:    #f59e0b;
+  --cd-color-info:       #06b6d4;
+}
+
+/* --- DARK MODE ---
+   @media (prefers-color-scheme: dark) means:
+   "apply these styles ONLY when user's OS is in dark mode"
+   We just re-define the same variable names with dark values.
+   Everything that uses var(--cd-color-*) updates automatically! */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cd-color-bg:         #0f172a;
+    --cd-color-bg-subtle:  #1e293b;
+    --cd-color-bg-muted:   #334155;
+    --cd-color-surface:    #1e293b;
+    --cd-color-border:     #334155;
+    --cd-color-border-strong: #475569;
+    --cd-color-text:       #f8fafc;
+    --cd-color-text-muted: #94a3b8;
+    --cd-color-text-faint: #64748b;
+    --cd-color-primary:    #60a5fa;
+    --cd-color-primary-hover: #93c5fd;
+  }
+}
+
+
+/* ============================================================
+   2. CSS RESET
+   Browsers have their own default styles that are ugly and
+   inconsistent. This "resets" them so we start from scratch.
+   The * selector means "target EVERY element on the page"
+   The *::before and *::after target invisible pseudo-elements
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;   /* padding/border included in width calculation */
+  margin: 0;                /* remove default margins everywhere            */
+  padding: 0;               /* remove default padding everywhere            */
+}
+
+html {
+  scroll-behavior: smooth;  /* smooth scrolling when jumping to #anchors   */
+  -webkit-text-size-adjust: 100%; /* prevent iOS from auto-zooming text     */
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: var(--cd-text-base);
+  line-height: var(--cd-leading-normal);
+  color: var(--cd-color-text);
+  background-color: var(--cd-color-bg);
+  -webkit-font-smoothing: antialiased;    /* smoother fonts on Mac/iOS     */
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Images should never overflow their containers */
+img, video, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Inherit fonts in form elements (browsers don't do this by default) */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* Remove list styles when lists have a class on them */
+ul[class], ol[class] {
+  list-style: none;
+}
+
+/* Remove underline from links by default */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Headings shouldn't be bold by default — let the developer choose */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--cd-weight-semibold);
+  line-height: var(--cd-leading-tight);
+}
+
+
+/* ============================================================
+   3. LAYOUT UTILITIES
+   ============================================================ */
+
+/* --- Display --- */
+.cd-block        { display: block; }
+.cd-inline       { display: inline; }
+.cd-inline-block { display: inline-block; }
+.cd-hidden       { display: none; }
+
+/* --- Flexbox ---
+   Flexbox lets you arrange children in a row or column
+   and control alignment/spacing easily                       */
+.cd-flex          { display: flex; }
+.cd-inline-flex   { display: inline-flex; }
+.cd-flex-col      { flex-direction: column; }         /* stack vertically     */
+.cd-flex-row      { flex-direction: row; }            /* side by side (default)*/
+.cd-flex-wrap     { flex-wrap: wrap; }                /* wrap to next line    */
+.cd-flex-nowrap   { flex-wrap: nowrap; }
+.cd-flex-1        { flex: 1; }                        /* take up remaining space*/
+.cd-flex-auto     { flex: auto; }
+.cd-flex-none     { flex: none; }                     /* don't grow or shrink */
+.cd-shrink-0      { flex-shrink: 0; }                 /* never shrink         */
+
+/* Alignment on the MAIN axis (horizontal for row, vertical for column) */
+.cd-justify-start    { justify-content: flex-start; }
+.cd-justify-end      { justify-content: flex-end; }
+.cd-justify-center   { justify-content: center; }
+.cd-justify-between  { justify-content: space-between; }
+.cd-justify-around   { justify-content: space-around; }
+.cd-justify-evenly   { justify-content: space-evenly; }
+
+/* Alignment on the CROSS axis (vertical for row, horizontal for column) */
+.cd-items-start    { align-items: flex-start; }
+.cd-items-end      { align-items: flex-end; }
+.cd-items-center   { align-items: center; }
+.cd-items-stretch  { align-items: stretch; }
+.cd-items-baseline { align-items: baseline; }
+
+/* Shorthand combos developers use ALL the time */
+.cd-center-it     { display: flex; align-items: center; justify-content: center; }
+.cd-side-by-side  { display: flex; align-items: center; }
+.cd-spread-out    { display: flex; align-items: center; justify-content: space-between; }
+.cd-stack-up      { display: flex; flex-direction: column; }
+
+/* --- Grid --- */
+.cd-grid         { display: grid; }
+.cd-grid-2       { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cd-grid-3       { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cd-grid-4       { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cd-grid-auto    { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.cd-grid-auto-sm { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.cd-grid-auto-lg { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+
+
+/* ============================================================
+   4. SPACING UTILITIES
+   The number after the dash maps to our spacing scale:
+   1=4px, 2=8px, 3=12px, 4=16px, 6=24px, 8=32px, etc.
+   p = padding, m = margin
+   t/r/b/l = top/right/bottom/left
+   x = horizontal (left+right), y = vertical (top+bottom)
+   ============================================================ */
+
+/* Padding — all sides */
+.cd-p-0  { padding: 0; }
+.cd-p-1  { padding: var(--cd-space-1); }
+.cd-p-2  { padding: var(--cd-space-2); }
+.cd-p-3  { padding: var(--cd-space-3); }
+.cd-p-4  { padding: var(--cd-space-4); }
+.cd-p-5  { padding: var(--cd-space-5); }
+.cd-p-6  { padding: var(--cd-space-6); }
+.cd-p-8  { padding: var(--cd-space-8); }
+.cd-p-10 { padding: var(--cd-space-10); }
+.cd-p-12 { padding: var(--cd-space-12); }
+.cd-p-16 { padding: var(--cd-space-16); }
+
+/* Padding — horizontal */
+.cd-px-0  { padding-left: 0; padding-right: 0; }
+.cd-px-2  { padding-left: var(--cd-space-2); padding-right: var(--cd-space-2); }
+.cd-px-3  { padding-left: var(--cd-space-3); padding-right: var(--cd-space-3); }
+.cd-px-4  { padding-left: var(--cd-space-4); padding-right: var(--cd-space-4); }
+.cd-px-6  { padding-left: var(--cd-space-6); padding-right: var(--cd-space-6); }
+.cd-px-8  { padding-left: var(--cd-space-8); padding-right: var(--cd-space-8); }
+.cd-px-12 { padding-left: var(--cd-space-12); padding-right: var(--cd-space-12); }
+
+/* Padding — vertical */
+.cd-py-0  { padding-top: 0; padding-bottom: 0; }
+.cd-py-2  { padding-top: var(--cd-space-2); padding-bottom: var(--cd-space-2); }
+.cd-py-3  { padding-top: var(--cd-space-3); padding-bottom: var(--cd-space-3); }
+.cd-py-4  { padding-top: var(--cd-space-4); padding-bottom: var(--cd-space-4); }
+.cd-py-6  { padding-top: var(--cd-space-6); padding-bottom: var(--cd-space-6); }
+.cd-py-8  { padding-top: var(--cd-space-8); padding-bottom: var(--cd-space-8); }
+.cd-py-12 { padding-top: var(--cd-space-12); padding-bottom: var(--cd-space-12); }
+.cd-py-16 { padding-top: var(--cd-space-16); padding-bottom: var(--cd-space-16); }
+.cd-py-24 { padding-top: var(--cd-space-24); padding-bottom: var(--cd-space-24); }
+
+/* Margin — all sides */
+.cd-m-0    { margin: 0; }
+.cd-m-auto { margin: auto; }
+.cd-mx-auto { margin-left: auto; margin-right: auto; } /* CENTER a block element */
+.cd-m-1    { margin: var(--cd-space-1); }
+.cd-m-2    { margin: var(--cd-space-2); }
+.cd-m-4    { margin: var(--cd-space-4); }
+.cd-m-6    { margin: var(--cd-space-6); }
+.cd-m-8    { margin: var(--cd-space-8); }
+
+/* Margin — directional */
+.cd-mt-2  { margin-top: var(--cd-space-2); }
+.cd-mt-4  { margin-top: var(--cd-space-4); }
+.cd-mt-6  { margin-top: var(--cd-space-6); }
+.cd-mt-8  { margin-top: var(--cd-space-8); }
+.cd-mt-12 { margin-top: var(--cd-space-12); }
+.cd-mb-2  { margin-bottom: var(--cd-space-2); }
+.cd-mb-4  { margin-bottom: var(--cd-space-4); }
+.cd-mb-6  { margin-bottom: var(--cd-space-6); }
+.cd-mb-8  { margin-bottom: var(--cd-space-8); }
+.cd-mb-12 { margin-bottom: var(--cd-space-12); }
+
+/* Gap — for flex and grid spacing between children */
+.cd-gap-1  { gap: var(--cd-space-1); }
+.cd-gap-2  { gap: var(--cd-space-2); }
+.cd-gap-3  { gap: var(--cd-space-3); }
+.cd-gap-4  { gap: var(--cd-space-4); }
+.cd-gap-6  { gap: var(--cd-space-6); }
+.cd-gap-8  { gap: var(--cd-space-8); }
+.cd-gap-10 { gap: var(--cd-space-10); }
+.cd-gap-12 { gap: var(--cd-space-12); }
+
+
+/* ============================================================
+   5. SIZING UTILITIES
+   ============================================================ */
+
+.cd-w-full    { width: 100%; }
+.cd-w-screen  { width: 100vw; }          /* vw = viewport width  */
+.cd-w-auto    { width: auto; }
+.cd-w-fit     { width: fit-content; }
+.cd-w-min     { width: min-content; }
+.cd-w-max     { width: max-content; }
+
+.cd-h-full    { height: 100%; }
+.cd-h-screen  { height: 100vh; }         /* vh = viewport height */
+.cd-h-auto    { height: auto; }
+.cd-h-fit     { height: fit-content; }
+
+.cd-min-h-screen { min-height: 100vh; }
+
+.cd-max-w-xs   { max-width: var(--cd-max-xs); }
+.cd-max-w-sm   { max-width: var(--cd-max-sm); }
+.cd-max-w-md   { max-width: var(--cd-max-md); }
+.cd-max-w-lg   { max-width: var(--cd-max-lg); }
+.cd-max-w-xl   { max-width: var(--cd-max-xl); }
+.cd-max-w-2xl  { max-width: var(--cd-max-2xl); }
+.cd-max-w-3xl  { max-width: var(--cd-max-3xl); }
+.cd-max-w-4xl  { max-width: var(--cd-max-4xl); }
+.cd-max-w-5xl  { max-width: var(--cd-max-5xl); }
+.cd-max-w-6xl  { max-width: var(--cd-max-6xl); }
+.cd-max-w-full { max-width: 100%; }
+
+/* Container — centered, padded, max-width wrapper */
+.cd-container {
+  width: 100%;
+  max-width: var(--cd-max-6xl);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--cd-space-4);
+  padding-right: var(--cd-space-4);
+}
+
+
+/* ============================================================
+   6. TYPOGRAPHY UTILITIES
+   ============================================================ */
+
+/* Font sizes */
+.cd-text-xs   { font-size: var(--cd-text-xs); }
+.cd-text-sm   { font-size: var(--cd-text-sm); }
+.cd-text-base { font-size: var(--cd-text-base); }
+.cd-text-lg   { font-size: var(--cd-text-lg); }
+.cd-text-xl   { font-size: var(--cd-text-xl); }
+.cd-text-2xl  { font-size: var(--cd-text-2xl); }
+.cd-text-3xl  { font-size: var(--cd-text-3xl); }
+.cd-text-4xl  { font-size: var(--cd-text-4xl); }
+.cd-text-5xl  { font-size: var(--cd-text-5xl); }
+.cd-text-chad { font-size: var(--cd-text-chad); }   /* the biggest boy */
+
+/* Font weights */
+.cd-font-thin     { font-weight: var(--cd-weight-thin); }
+.cd-font-light    { font-weight: var(--cd-weight-light); }
+.cd-font-normal   { font-weight: var(--cd-weight-normal); }
+.cd-font-medium   { font-weight: var(--cd-weight-medium); }
+.cd-font-semibold { font-weight: var(--cd-weight-semibold); }
+.cd-font-bold     { font-weight: var(--cd-weight-bold); }
+.cd-font-black    { font-weight: var(--cd-weight-black); }
+
+/* Text alignment */
+.cd-text-left    { text-align: left; }
+.cd-text-center  { text-align: center; }
+.cd-text-right   { text-align: right; }
+.cd-text-justify { text-align: justify; }
+
+/* Line heights */
+.cd-leading-tight   { line-height: var(--cd-leading-tight); }
+.cd-leading-snug    { line-height: var(--cd-leading-snug); }
+.cd-leading-normal  { line-height: var(--cd-leading-normal); }
+.cd-leading-relaxed { line-height: var(--cd-leading-relaxed); }
+.cd-leading-loose   { line-height: var(--cd-leading-loose); }
+
+/* Text transforms */
+.cd-uppercase   { text-transform: uppercase; }
+.cd-lowercase   { text-transform: lowercase; }
+.cd-capitalize  { text-transform: capitalize; }
+.cd-normal-case { text-transform: none; }
+
+/* Text decoration */
+.cd-underline     { text-decoration: underline; }
+.cd-no-underline  { text-decoration: none; }
+.cd-line-through  { text-decoration: line-through; }
+
+/* Letter spacing */
+.cd-tracking-tight  { letter-spacing: -0.05em; }
+.cd-tracking-normal { letter-spacing: 0; }
+.cd-tracking-wide   { letter-spacing: 0.05em; }
+.cd-tracking-wider  { letter-spacing: 0.1em; }
+.cd-tracking-widest { letter-spacing: 0.2em; }
+
+/* Overflow */
+.cd-truncate      { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cd-text-nowrap   { white-space: nowrap; }
+.cd-text-wrap     { white-space: normal; }
+.cd-text-balance  { text-wrap: balance; }   /* modern: balanced line lengths */
+
+/* Semantic text colors */
+.cd-text-default  { color: var(--cd-color-text); }
+.cd-text-muted    { color: var(--cd-color-text-muted); }
+.cd-text-faint    { color: var(--cd-color-text-faint); }
+.cd-text-primary  { color: var(--cd-color-primary); }
+.cd-text-danger   { color: var(--cd-color-danger); }
+.cd-text-success  { color: var(--cd-color-success); }
+.cd-text-warning  { color: var(--cd-color-warning); }
+.cd-text-info     { color: var(--cd-color-info); }
+.cd-text-white    { color: #ffffff; }
+.cd-text-black    { color: #000000; }
+
+/* Italic / not italic */
+.cd-italic      { font-style: italic; }
+.cd-not-italic  { font-style: normal; }
+
+/* Font families */
+.cd-font-sans  { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.cd-font-serif { font-family: Georgia, 'Times New Roman', serif; }
+.cd-font-mono  { font-family: 'Fira Code', 'Cascadia Code', Consolas, monospace; }
+
+
+/* ============================================================
+   7. BACKGROUNDS
+   ============================================================ */
+
+.cd-bg-default  { background-color: var(--cd-color-bg); }
+.cd-bg-subtle   { background-color: var(--cd-color-bg-subtle); }
+.cd-bg-muted    { background-color: var(--cd-color-bg-muted); }
+.cd-bg-surface  { background-color: var(--cd-color-surface); }
+.cd-bg-primary  { background-color: var(--cd-color-primary); }
+.cd-bg-danger   { background-color: var(--cd-color-danger); }
+.cd-bg-success  { background-color: var(--cd-color-success); }
+.cd-bg-warning  { background-color: var(--cd-color-warning); }
+.cd-bg-info     { background-color: var(--cd-color-info); }
+.cd-bg-white    { background-color: #ffffff; }
+.cd-bg-black    { background-color: #000000; }
+.cd-bg-transparent { background-color: transparent; }
+
+
+/* ============================================================
+   8. BORDERS
+   ============================================================ */
+
+.cd-border        { border: 1px solid var(--cd-color-border); }
+.cd-border-strong { border: 1px solid var(--cd-color-border-strong); }
+.cd-border-2      { border-width: 2px; }
+.cd-border-0      { border: none; }
+.cd-border-t      { border-top: 1px solid var(--cd-color-border); }
+.cd-border-b      { border-bottom: 1px solid var(--cd-color-border); }
+.cd-border-l      { border-left: 1px solid var(--cd-color-border); }
+.cd-border-r      { border-right: 1px solid var(--cd-color-border); }
+.cd-border-dashed { border-style: dashed; }
+.cd-border-dotted { border-style: dotted; }
+
+/* Border colors */
+.cd-border-primary { border-color: var(--cd-color-primary); }
+.cd-border-danger  { border-color: var(--cd-color-danger); }
+.cd-border-success { border-color: var(--cd-color-success); }
+
+
+/* ============================================================
+   9. BORDER RADIUS
+   ============================================================ */
+
+.cd-radius-none { border-radius: var(--cd-radius-none); }
+.cd-radius-sm   { border-radius: var(--cd-radius-sm); }
+.cd-radius      { border-radius: var(--cd-radius-md); }
+.cd-radius-lg   { border-radius: var(--cd-radius-lg); }
+.cd-radius-xl   { border-radius: var(--cd-radius-xl); }
+.cd-radius-2xl  { border-radius: var(--cd-radius-2xl); }
+.cd-radius-3xl  { border-radius: var(--cd-radius-3xl); }
+.cd-radius-full { border-radius: var(--cd-radius-full); }
+
+/* Round only specific corners */
+.cd-radius-t    { border-radius: var(--cd-radius-lg) var(--cd-radius-lg) 0 0; }
+.cd-radius-b    { border-radius: 0 0 var(--cd-radius-lg) var(--cd-radius-lg); }
+.cd-radius-l    { border-radius: var(--cd-radius-lg) 0 0 var(--cd-radius-lg); }
+.cd-radius-r    { border-radius: 0 var(--cd-radius-lg) var(--cd-radius-lg) 0; }
+
+
+/* ============================================================
+   10. SHADOWS
+   ============================================================ */
+
+.cd-shadow-none { box-shadow: none; }
+.cd-shadow-sm   { box-shadow: var(--cd-shadow-sm); }
+.cd-shadow      { box-shadow: var(--cd-shadow-md); }
+.cd-shadow-lg   { box-shadow: var(--cd-shadow-lg); }
+.cd-shadow-xl   { box-shadow: var(--cd-shadow-xl); }
+
+
+/* ============================================================
+   11. POSITIONING
+   ============================================================ */
+
+.cd-static   { position: static; }
+.cd-relative { position: relative; }
+.cd-absolute { position: absolute; }
+.cd-fixed    { position: fixed; }
+.cd-sticky   { position: sticky; }
+
+.cd-top-0    { top: 0; }
+.cd-bottom-0 { bottom: 0; }
+.cd-left-0   { left: 0; }
+.cd-right-0  { right: 0; }
+.cd-inset-0  { top: 0; right: 0; bottom: 0; left: 0; }
+
+/* Stick to top (for navbars) */
+.cd-stick-top {
+  position: sticky;
+  top: 0;
+  z-index: var(--cd-z-sticky);
+}
+
+/* Dead center (absolute centering inside a relative parent) */
+.cd-dead-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Z-index */
+.cd-z-below   { z-index: var(--cd-z-below); }
+.cd-z-base    { z-index: var(--cd-z-base); }
+.cd-z-raised  { z-index: var(--cd-z-raised); }
+.cd-z-overlay { z-index: var(--cd-z-overlay); }
+.cd-z-modal   { z-index: var(--cd-z-modal); }
+.cd-z-toast   { z-index: var(--cd-z-toast); }
+
+
+/* ============================================================
+   12. OVERFLOW
+   ============================================================ */
+
+.cd-overflow-hidden  { overflow: hidden; }
+.cd-overflow-auto    { overflow: auto; }
+.cd-overflow-scroll  { overflow: scroll; }
+.cd-overflow-visible { overflow: visible; }
+.cd-overflow-x-auto  { overflow-x: auto; }
+.cd-overflow-y-auto  { overflow-y: auto; }
+
+
+/* ============================================================
+   13. OPACITY
+   ============================================================ */
+
+.cd-opacity-0   { opacity: 0; }
+.cd-opacity-25  { opacity: 0.25; }
+.cd-opacity-50  { opacity: 0.5; }
+.cd-opacity-75  { opacity: 0.75; }
+.cd-opacity-100 { opacity: 1; }
+
+
+/* ============================================================
+   14. INTERACTIVE STATES
+   ============================================================ */
+
+/* Cursor styles */
+.cd-clickable    { cursor: pointer; }
+.cd-cant-click   { cursor: not-allowed; pointer-events: none; opacity: 0.5; }
+.cd-grabbing     { cursor: grab; }
+.cd-text-cursor  { cursor: text; }
+
+/* Transitions */
+.cd-smooth   { transition: var(--cd-transition-base); }
+.cd-fast     { transition: var(--cd-transition-fast); }
+.cd-slow     { transition: var(--cd-transition-slow); }
+.cd-bouncy   { transition: var(--cd-transition-bounce); }
+.cd-no-motion { transition: none; }
+
+/* Hover effects — notice the :hover pseudo-class
+   The colon means "when this state is active"              */
+.cd-hover-lift:hover    { transform: translateY(-2px); }
+.cd-hover-lift-lg:hover { transform: translateY(-4px); }
+.cd-hover-scale:hover   { transform: scale(1.02); }
+.cd-hover-dim:hover     { opacity: 0.7; }
+.cd-hover-bright:hover  { opacity: 1; filter: brightness(1.1); }
+
+/* Focus ring — important for accessibility
+   :focus-visible = only show ring for keyboard navigation  */
+.cd-focus-ring:focus-visible {
+  outline: 2px solid var(--cd-color-primary);
+  outline-offset: 2px;
+}
+
+/* Active (pressed) state */
+.cd-press:active { transform: scale(0.97); }
+
+
+/* ============================================================
+   15. ANIMATIONS
+   @keyframes defines the animation steps.
+   "from" = 0%, "to" = 100%
+   You can also use percentages: 0%, 50%, 100%
+   ============================================================ */
+
+@keyframes cd-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes cd-slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cd-slide-down {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cd-slide-in-left {
+  from { opacity: 0; transform: translateX(-100%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cd-slide-in-right {
+  from { opacity: 0; transform: translateX(100%); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cd-pop-in {
+  0%   { opacity: 0; transform: scale(0.85); }
+  70%  { transform: scale(1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes cd-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes cd-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes cd-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes cd-shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+@keyframes cd-ping {
+  0%   { transform: scale(1); opacity: 1; }
+  75%, 100% { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes cd-skeleton {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Animation utility classes */
+.cd-animate-fade-in    { animation: cd-fade-in 0.3s ease both; }
+.cd-animate-slide-up   { animation: cd-slide-up 0.35s ease both; }
+.cd-animate-slide-down { animation: cd-slide-down 0.35s ease both; }
+.cd-animate-pop-in     { animation: cd-pop-in 0.4s ease both; }
+.cd-animate-spin       { animation: cd-spin 1s linear infinite; }
+.cd-animate-pulse      { animation: cd-pulse 2s ease-in-out infinite; }
+.cd-animate-bounce     { animation: cd-bounce 0.8s ease-in-out infinite; }
+.cd-animate-shake      { animation: cd-shake 0.5s ease; }
+.cd-animate-ping       { animation: cd-ping 1.2s ease-out infinite; }
+
+/* Respect user's motion preferences — never ignore this */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ============================================================
+   16. RESPONSIVE UTILITIES
+   Mobile-first: base styles are for mobile,
+   then we ADD styles as the screen gets bigger
+   ============================================================ */
+
+/* Hide/show at breakpoints */
+@media (max-width: 640px) {
+  .phone\:hidden    { display: none; }
+  .phone\:block     { display: block; }
+  .phone\:flex      { display: flex; }
+  .phone\:stack-up  { display: flex; flex-direction: column; }
+  .phone\:full-w    { width: 100%; }
+  .phone\:text-center { text-align: center; }
+  .phone\:p-3       { padding: var(--cd-space-3); }
+  .phone\:text-base { font-size: var(--cd-text-base); }
+  .phone\:gap-3     { gap: var(--cd-space-3); }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .tablet\:hidden   { display: none; }
+  .tablet\:block    { display: block; }
+  .tablet\:grid-2   { display: grid; grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1025px) {
+  .desktop\:hidden        { display: none; }
+  .desktop\:block         { display: block; }
+  .desktop\:side-by-side  { display: flex; align-items: center; }
+  .desktop\:grid-3        { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .desktop\:grid-4        { display: grid; grid-template-columns: repeat(4, 1fr); }
+}
+
+
+/* ============================================================
+   17. DARK MODE UTILITIES
+   ============================================================ */
+
+@media (prefers-color-scheme: dark) {
+  .dark\:bg-subtle   { background-color: var(--cd-color-bg-subtle); }
+  .dark\:bg-surface  { background-color: var(--cd-color-surface); }
+  .dark\:text-muted  { color: var(--cd-color-text-muted); }
+  .dark\:border      { border-color: var(--cd-color-border); }
+  .dark\:hidden      { display: none; }
+  .dark\:block       { display: block; }
+}
+
+
+/* ============================================================
+   18. MISC UTILITIES
+   ============================================================ */
+
+/* Selection color */
+::selection {
+  background-color: var(--cd-color-primary);
+  color: white;
+}
+
+/* Aspect ratios */
+.cd-aspect-square { aspect-ratio: 1 / 1; }
+.cd-aspect-video  { aspect-ratio: 16 / 9; }
+.cd-aspect-photo  { aspect-ratio: 4 / 3; }
+
+/* Object fit (for images inside fixed-size containers) */
+.cd-object-cover   { object-fit: cover; }
+.cd-object-contain { object-fit: contain; }
+.cd-object-fill    { object-fit: fill; }
+
+/* Pointer events */
+.cd-pointer-none   { pointer-events: none; }
+.cd-pointer-auto   { pointer-events: auto; }
+
+/* User select */
+.cd-select-none { user-select: none; }
+.cd-select-all  { user-select: all; }
+.cd-select-text { user-select: text; }
+
+/* Visibility */
+.cd-visible   { visibility: visible; }
+.cd-invisible { visibility: hidden; }
+
+/* Divide — adds border between children */
+.cd-divide-y > * + * { border-top: 1px solid var(--cd-color-border); }
+.cd-divide-x > * + * { border-left: 1px solid var(--cd-color-border); }
+
+/* Screen reader only — hide visually but keep for accessibility */
+.cd-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

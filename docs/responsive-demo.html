@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChadUI — Responsive System Demo</title>
+  <link rel="stylesheet" href="../src/chadui.css">
+  <link rel="stylesheet" href="../src/colors.css">
+  <link rel="stylesheet" href="../src/responsive.css">
+  <style>
+    .demo-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #64748b;
+      margin-bottom: 0.5rem;
+    }
+    .bp-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin: 2px;
+      opacity: 0.3;
+      transition: all 0.2s ease;
+    }
+    .bp-pill.active { opacity: 1; transform: scale(1.05); }
+    #live-log {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 1rem;
+      font-family: monospace;
+      font-size: 12px;
+      color: #64748b;
+      height: 140px;
+      overflow-y: auto;
+      border: 1px solid #1e293b;
+    }
+    .log-entry { margin-bottom: 4px; }
+    .log-entry .time { color: #475569; }
+    .log-entry .event { color: #60a5fa; }
+    .log-entry .detail { color: #94a3b8; }
+  </style>
+</head>
+<body class="cd-bg-slate-950 cd-min-h-screen" style="color:#f8fafc">
+
+  <!-- HERO — shows mobile-first in action -->
+  <div class="cd-py-12 cd-md:py-20 cd-lg:py-28 cd-text-center cd-px-4">
+    <p class="label">resize the window to see this change</p>
+    <h1 class="cd-text-3xl cd-md:text-5xl cd-lg:text-chad cd-font-black cd-mb-4"
+        style="color:#f8fafc">
+      Chad<span style="color:#60a5fa">UI</span>
+      <br>Responsive
+    </h1>
+    <p class="cd-text-base cd-md:text-lg cd-lg:text-xl" style="color:#94a3b8">
+      Resize the window. Watch everything adapt.
+    </p>
+  </div>
+
+  <div class="cd-container">
+
+    <!-- LIVE BREAKPOINT INDICATOR -->
+    <div class="demo-card">
+      <div class="label">Current breakpoint</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1rem">
+        <span class="bp-pill" id="pill-phone" style="background:#ef4444;color:#fff">phone</span>
+        <span class="bp-pill" id="pill-sm"    style="background:#f97316;color:#fff">sm 640px+</span>
+        <span class="bp-pill" id="pill-md"    style="background:#eab308;color:#000">md 768px+</span>
+        <span class="bp-pill" id="pill-lg"    style="background:#22c55e;color:#fff">lg 1024px+</span>
+        <span class="bp-pill" id="pill-xl"    style="background:#3b82f6;color:#fff">xl 1280px+</span>
+        <span class="bp-pill" id="pill-2xl"   style="background:#a855f7;color:#fff">2xl 1536px+</span>
+      </div>
+      <div style="display:flex;gap:1rem;font-size:0.875rem;color:#94a3b8">
+        <span>Width: <strong id="live-width" style="color:#f8fafc">—</strong></span>
+        <span>Height: <strong id="live-height" style="color:#f8fafc">—</strong></span>
+        <span>Device: <strong id="live-device" style="color:#60a5fa">—</strong></span>
+      </div>
+    </div>
+
+    <!-- CHANGE LOG -->
+    <div class="demo-card">
+      <div class="label">Live change log</div>
+      <div id="live-log">
+        <div class="log-entry" style="color:#475569">Resize the window to see events here...</div>
+      </div>
+    </div>
+
+    <!-- RESPONSIVE GRID DEMO -->
+    <div class="demo-card">
+      <div class="label">Grid: 1 col → 2 col → 3 col → 4 col</div>
+      <div class="cd-grid cd-sm:grid-2 cd-lg:grid-3 cd-xl:grid-4 cd-gap-3">
+        <div style="background:#1d4ed8;border-radius:8px;padding:1rem;text-align:center;font-size:0.875rem">Card 1</div>
+        <div style="background:#1d4ed8;border-radius:8px;padding:1rem;text-align:center;font-size:0.875rem">Card 2</div>
+        <div style="background:#1d4ed8;border-radius:8px;padding:1rem;text-align:center;font-size:0.875rem">Card 3</div>
+        <div style="background:#1d4ed8;border-radius:8px;padding:1rem;text-align:center;font-size:0.875rem">Card 4</div>
+        <div style="background:#1d4ed8;border-radius:8px;padding:1rem;text-align:center;font-size:0.875rem">Card 5</div>
+        <div style="background:#1d4ed8;border-radius:8px;padding:1rem;text-align:center;font-size:0.875rem">Card 6</div>
+        <div style="background:#1d4ed8;border-radius:8px;padding:1rem;text-align:center;font-size:0.875rem">Card 7</div>
+        <div style="background:#1d4ed8;border-radius:8px;padding:1rem;text-align:center;font-size:0.875rem">Card 8</div>
+      </div>
+    </div>
+
+    <!-- SHOW/HIDE DEMO -->
+    <div class="demo-card">
+      <div class="label">Show / hide per breakpoint</div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+        <span class="cd-phone:block cd-sm:hidden"
+              style="background:#ef4444;border-radius:6px;padding:6px 12px;font-size:0.8rem">
+          📱 Phone only
+        </span>
+        <span class="cd-hidden cd-sm:block cd-md:hidden"
+              style="background:#f97316;border-radius:6px;padding:6px 12px;font-size:0.8rem">
+          SM only
+        </span>
+        <span class="cd-hidden cd-md:block cd-lg:hidden"
+              style="background:#eab308;color:#000;border-radius:6px;padding:6px 12px;font-size:0.8rem">
+          📱 Tablet only
+        </span>
+        <span class="cd-hidden cd-lg:block cd-xl:hidden"
+              style="background:#22c55e;border-radius:6px;padding:6px 12px;font-size:0.8rem">
+          💻 LG only
+        </span>
+        <span class="cd-hidden cd-xl:block"
+              style="background:#3b82f6;border-radius:6px;padding:6px 12px;font-size:0.8rem">
+          🖥️ XL+ only
+        </span>
+        <span class="cd-hidden cd-md:block"
+              style="background:#334155;border-radius:6px;padding:6px 12px;font-size:0.8rem">
+          Tablet & up
+        </span>
+        <span class="cd-block cd-lg:hidden"
+              style="background:#7c3aed;border-radius:6px;padding:6px 12px;font-size:0.8rem">
+          Mobile & tablet
+        </span>
+      </div>
+    </div>
+
+    <!-- LAYOUT SWITCH DEMO -->
+    <div class="demo-card">
+      <div class="label">Layout: stacked → side by side → spread out</div>
+      <div class="cd-stack-up cd-md:side-by-side cd-lg:spread-out cd-gap-3"
+           style="padding:1rem;background:#0f172a;border-radius:8px">
+        <div style="background:#1e40af;border-radius:6px;padding:0.75rem 1.25rem;font-size:0.875rem">
+          Logo
+        </div>
+        <div style="background:#1e40af;border-radius:6px;padding:0.75rem 1.25rem;font-size:0.875rem">
+          Navigation
+        </div>
+        <div style="background:#2563eb;border-radius:6px;padding:0.75rem 1.25rem;font-size:0.875rem;font-weight:600">
+          Get Started →
+        </div>
+      </div>
+    </div>
+
+    <!-- TYPOGRAPHY SCALING DEMO -->
+    <div class="demo-card">
+      <div class="label">Fluid typography with clamp()</div>
+      <p class="cd-text-2xl cd-md:text-4xl cd-lg:text-chad cd-font-black cd-mb-2"
+         style="color:#f8fafc;line-height:1.1">
+        This text scales smoothly
+      </p>
+      <p class="cd-text-sm cd-md:text-base cd-lg:text-lg" style="color:#94a3b8">
+        From small on mobile to huge on desktop — no jarring jumps
+      </p>
+    </div>
+
+    <!-- JS API DEMO -->
+    <div class="demo-card">
+      <div class="label">ChadUI.screen JS API — open browser console</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button onclick="console.log(ChadUI.screen.current())"
+                style="background:#1e40af;border:none;color:#fff;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:0.8rem">
+          .current()
+        </button>
+        <button onclick="console.log('is md+:', ChadUI.screen.is('md'))"
+                style="background:#1e40af;border:none;color:#fff;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:0.8rem">
+          .is("md")
+        </button>
+        <button onclick="console.log('isMobile:', ChadUI.screen.isMobile())"
+                style="background:#1e40af;border:none;color:#fff;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:0.8rem">
+          .isMobile()
+        </button>
+        <button onclick="ChadUI.screen.debug()"
+                style="background:#7c3aed;border:none;color:#fff;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:0.8rem">
+          .debug() 🔍
+        </button>
+        <button onclick="console.table(ChadUI.screen.all())"
+                style="background:#0f766e;border:none;color:#fff;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:0.8rem">
+          .all() 📊
+        </button>
+      </div>
+    </div>
+
+    <div style="height:4rem"></div>
+  </div>
+
+  <script src="../src/utils/inline-parser.js"></script>
+  <script src="../src/utils/responsive.js"></script>
+  <script>
+    // Update the live indicator
+    function updateIndicator() {
+      const current = ChadUI.screen.current();
+      const w = ChadUI.screen.width();
+      const h = ChadUI.screen.height();
+
+      document.getElementById('live-width').textContent  = w + 'px';
+      document.getElementById('live-height').textContent = h + 'px';
+      document.getElementById('live-device').textContent =
+        ChadUI.screen.isMobile()  ? '📱 Mobile' :
+        ChadUI.screen.isTablet()  ? '📱 Tablet' : '💻 Desktop';
+
+      // Update pills
+      ['phone','sm','md','lg','xl','2xl'].forEach(bp => {
+        const pill = document.getElementById('pill-' + bp);
+        if (pill) pill.classList.toggle('active', bp === current);
+      });
+    }
+
+    // Log changes
+    function addLog(msg) {
+      const log = document.getElementById('live-log');
+      const now = new Date();
+      const time = now.getHours().toString().padStart(2,'0') + ':' +
+                   now.getMinutes().toString().padStart(2,'0') + ':' +
+                   now.getSeconds().toString().padStart(2,'0');
+      const entry = document.createElement('div');
+      entry.className = 'log-entry';
+      entry.innerHTML = `<span class="time">${time}</span> <span class="event">${msg}</span>`;
+      log.prepend(entry);
+      // Keep only last 20 entries
+      while (log.children.length > 20) log.removeChild(log.lastChild);
+    }
+
+    // Wire up ChadUI.screen events
+    ChadUI.screen
+      .on('change', ({ from, to, width }) => {
+        addLog(`breakpoint changed: ${from} → ${to} (${width}px)`);
+        updateIndicator();
+      });
+
+    // Initial state
+    updateIndicator();
+  </script>
+</body>
+</html>
