@@ -3,61 +3,698 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ChadUI v0.1 — It works 🔥</title>
+  <title>ChadUI — Full Class Reference</title>
   <link rel="stylesheet" href="../src/chadui.css">
   <link rel="stylesheet" href="../src/colors/colors.css">
-  
+  <link rel="stylesheet" href="../src/responsive.css">
+  <style>
+    .section-title {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #475569;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #1e293b;
+    }
+    .demo-label {
+      font-size: 0.65rem;
+      font-family: monospace;
+      color: #64748b;
+      margin-top: 0.4rem;
+      display: block;
+      text-align: center;
+    }
+  </style>
 </head>
-<body class="cd-bg-slate-9.5 cd-min-h-screen cd-p-8">
+<body class="cd-bg-slate-95 cd-min-h-screen">
 
- 
 
-    <!-- Header -->
-    <div class="cd-text-center cd-mb-12">
-      <h1 class="cd-text-chad cd-font-black cd-text-white cd-mb-4">
-        Chad<span class="cd-text-blue-4">UI</span>
-      </h1>
-      <p class="cd-text-lg cd-text-slate-4">The framework that actually makes sense 💪</p>
-    </div>
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <div class="cd-text-center cd-py-16 cd-px-4">
+    <h1 class="cd-text-chad cd-font-black cd-mb-4" style="color:#f8fafc">
+      Chad<span class="cd-text-blue-4">UI</span>
+    </h1>
+    <p class="cd-text-xl cd-text-slate-4">Every class. All in one page.</p>
+  </div>
 
-    <!-- Color test row -->
-    <div class="cd-flex cd-gap-3 cd-flex-wrap cd-mb-12 cd-justify-center">
-      <div class="cd-bg-red-5    cd-radius-xl cd-p-4 cd-text-white cd-font-bold">red-5</div>
-      <div class="cd-bg-orange-5 cd-radius-xl cd-p-4 cd-text-white cd-font-bold">orange-5</div>
-      <div class="cd-bg-yellow-4 cd-radius-xl cd-p-4 cd-text-yellow-9 cd-font-bold">yellow-4</div>
-      <div class="cd-bg-green-5  cd-radius-xl cd-p-4 cd-text-white cd-font-bold">green-5</div>
-      <div class="cd-bg-teal-5   cd-radius-xl cd-p-4 cd-text-white cd-font-bold">teal-5</div>
-      <div class="cd-bg-blue-5   cd-radius-xl cd-p-4 cd-text-white cd-font-bold">blue-5</div>
-      <div class="cd-bg-violet-5 cd-radius-xl cd-p-4 cd-text-white cd-font-bold">violet-5</div>
-      <div class="cd-bg-pink-5   cd-radius-xl cd-p-4 cd-text-white cd-font-bold">pink-5</div>
-    </div>
 
-    <!-- Inline () syntax test -->
-    <div class="cd-flex cd-gap-4 cd-flex-wrap cd-justify-center cd-mb-12">
-      <div class="cd-bg-(#6366f1) cd-text-(white) cd-p-(16px 32px) cd-radius-(20px) cd-font-bold">
-        cd-bg-(#6366f1) works!
-      </div>
-      <div class="cd-bg-(#10b981) cd-text-(white) cd-p-(16px 32px) cd-radius-(20px) cd-font-bold">
-        cd-bg-(#10b981) works!
-      </div>
-      <div class="cd-bg-(#f43f5e) cd-text-(white) cd-p-(16px 32px) cd-radius-(20px) cd-font-bold">
-        custom hex works!
-      </div>
-    </div>
+  <div class="cd-container">
 
-    <!-- Typography scale -->
+
+    <!-- ============================================================
+         1. TYPOGRAPHY
+    ============================================================ -->
     <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
-      <p class="cd-text-slate-4 cd-text-sm cd-mb-6 cd-tracking-wider cd-uppercase">Typography</p>
-      <p class="cd-text-chad  cd-font-black cd-text-white  cd-leading-tight">Chad text</p>
-      <p class="cd-text-5xl   cd-font-bold  cd-text-slate-2 cd-leading-tight">5xl heading</p>
-      <p class="cd-text-4xl   cd-font-bold  cd-text-slate-3 cd-leading-tight">4xl heading</p>
-      <p class="cd-text-3xl   cd-font-semibold cd-text-slate-4">3xl heading</p>
-      <p class="cd-text-xl    cd-text-slate-4">xl body text — readable and smooth</p>
-      <p class="cd-text-base  cd-text-slate-5">base body — the default</p>
-      <p class="cd-text-sm    cd-text-slate-6">small text — captions, labels</p>
-      <p class="cd-text-xs    cd-text-slate-7">xs — very fine print</p>
+      <p class="section-title">1. Typography — font sizes</p>
+
+      <p class="cd-text-chad  cd-font-black  cd-text-white  cd-leading-tight cd-mb-2">cd-text-chad</p>
+      <p class="cd-text-5xl   cd-font-bold   cd-text-slate-2 cd-leading-tight cd-mb-2">cd-text-5xl</p>
+      <p class="cd-text-4xl   cd-font-bold   cd-text-slate-2 cd-leading-tight cd-mb-2">cd-text-4xl</p>
+      <p class="cd-text-3xl   cd-font-semibold cd-text-slate-3 cd-mb-2">cd-text-3xl</p>
+      <p class="cd-text-2xl   cd-font-semibold cd-text-slate-3 cd-mb-2">cd-text-2xl</p>
+      <p class="cd-text-xl    cd-text-slate-4 cd-mb-2">cd-text-xl</p>
+      <p class="cd-text-lg    cd-text-slate-4 cd-mb-2">cd-text-lg</p>
+      <p class="cd-text-base  cd-text-slate-5 cd-mb-2">cd-text-base</p>
+      <p class="cd-text-sm    cd-text-slate-6 cd-mb-2">cd-text-sm</p>
+      <p class="cd-text-xs    cd-text-slate-7">cd-text-xs</p>
     </div>
 
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">1b. Typography — font weights</p>
+      <div class="cd-flex cd-flex-col cd-gap-2">
+        <p class="cd-text-xl cd-font-thin    cd-text-white">cd-font-thin — The quick brown fox</p>
+        <p class="cd-text-xl cd-font-light   cd-text-white">cd-font-light — The quick brown fox</p>
+        <p class="cd-text-xl cd-font-normal  cd-text-white">cd-font-normal — The quick brown fox</p>
+        <p class="cd-text-xl cd-font-medium  cd-text-white">cd-font-medium — The quick brown fox</p>
+        <p class="cd-text-xl cd-font-semibold cd-text-white">cd-font-semibold — The quick brown fox</p>
+        <p class="cd-text-xl cd-font-bold    cd-text-white">cd-font-bold — The quick brown fox</p>
+        <p class="cd-text-xl cd-font-black   cd-text-white">cd-font-black — The quick brown fox</p>
+      </div>
+    </div>
+
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">1c. Typography — alignment, transform, decoration</p>
+      <p class="cd-text-left   cd-text-white  cd-mb-2">cd-text-left — aligned left</p>
+      <p class="cd-text-center cd-text-white  cd-mb-2">cd-text-center — aligned center</p>
+      <p class="cd-text-right  cd-text-white  cd-mb-2">cd-text-right — aligned right</p>
+      <p class="cd-uppercase   cd-text-slate-4 cd-tracking-widest cd-text-sm cd-mb-2">cd-uppercase cd-tracking-widest</p>
+      <p class="cd-lowercase   cd-text-slate-4 cd-mb-2">CD-LOWERCASE — BECOMES LOWERCASE</p>
+      <p class="cd-capitalize  cd-text-slate-4 cd-mb-2">cd-capitalize — every word capitalized</p>
+      <p class="cd-underline   cd-text-blue-4  cd-mb-2">cd-underline</p>
+      <p class="cd-line-through cd-text-slate-5 cd-mb-2">cd-line-through</p>
+      <p class="cd-italic      cd-text-slate-4 cd-mb-2">cd-italic</p>
+      <p class="cd-truncate    cd-text-white" style="max-width:300px">cd-truncate — this text is very long and will be cut off with an ellipsis at the end</p>
+    </div>
+
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">1d. Typography — line height & letter spacing</p>
+      <div class="cd-grid-2 cd-gap-6">
+        <div>
+          <p class="cd-text-sm cd-text-slate-5 cd-mb-2">Line heights</p>
+          <p class="cd-leading-tight   cd-text-white cd-mb-3">cd-leading-tight<br>Second line tight</p>
+          <p class="cd-leading-snug    cd-text-white cd-mb-3">cd-leading-snug<br>Second line snug</p>
+          <p class="cd-leading-normal  cd-text-white cd-mb-3">cd-leading-normal<br>Second line normal</p>
+          <p class="cd-leading-relaxed cd-text-white cd-mb-3">cd-leading-relaxed<br>Second line relaxed</p>
+          <p class="cd-leading-loose   cd-text-white">cd-leading-loose<br>Second line loose</p>
+        </div>
+        <div>
+          <p class="cd-text-sm cd-text-slate-5 cd-mb-2">Letter spacing</p>
+          <p class="cd-tracking-tight   cd-text-white cd-mb-3">cd-tracking-tight</p>
+          <p class="cd-tracking-normal  cd-text-white cd-mb-3">cd-tracking-normal</p>
+          <p class="cd-tracking-wide    cd-text-white cd-mb-3">cd-tracking-wide</p>
+          <p class="cd-tracking-wider   cd-text-white cd-mb-3">cd-tracking-wider</p>
+          <p class="cd-tracking-widest  cd-text-white">cd-tracking-widest</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">1e. Typography — font families</p>
+      <p class="cd-font-sans  cd-text-white cd-text-lg cd-mb-3">cd-font-sans — System UI, clean and modern</p>
+      <p class="cd-font-serif cd-text-white cd-text-lg cd-mb-3">cd-font-serif — Georgia, editorial and classic</p>
+      <p class="cd-font-mono  cd-text-white cd-text-lg">cd-font-mono — Monospace, for code</p>
+    </div>
+
+
+    <!-- ============================================================
+         2. COLORS
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">2. Colors — backgrounds (shade 5 = mid tone)</p>
+      <div class="cd-flex cd-flex-wrap cd-gap-2 cd-mb-4">
+        <div class="cd-bg-slate-5  cd-p-3 cd-radius-lg cd-text-white cd-text-xs">slate-5</div>
+        <div class="cd-bg-gray-5   cd-p-3 cd-radius-lg cd-text-white cd-text-xs">gray-5</div>
+        <div class="cd-bg-zinc-5   cd-p-3 cd-radius-lg cd-text-white cd-text-xs">zinc-5</div>
+        <div class="cd-bg-red-5    cd-p-3 cd-radius-lg cd-text-white cd-text-xs">red-5</div>
+        <div class="cd-bg-orange-5 cd-p-3 cd-radius-lg cd-text-white cd-text-xs">orange-5</div>
+        <div class="cd-bg-amber-5  cd-p-3 cd-radius-lg cd-text-white cd-text-xs">amber-5</div>
+        <div class="cd-bg-yellow-5 cd-p-3 cd-radius-lg cd-text-yellow-9 cd-text-xs">yellow-5</div>
+        <div class="cd-bg-lime-5   cd-p-3 cd-radius-lg cd-text-white cd-text-xs">lime-5</div>
+        <div class="cd-bg-green-5  cd-p-3 cd-radius-lg cd-text-white cd-text-xs">green-5</div>
+        <div class="cd-bg-emerald-5 cd-p-3 cd-radius-lg cd-text-white cd-text-xs">emerald-5</div>
+        <div class="cd-bg-teal-5   cd-p-3 cd-radius-lg cd-text-white cd-text-xs">teal-5</div>
+        <div class="cd-bg-cyan-5   cd-p-3 cd-radius-lg cd-text-white cd-text-xs">cyan-5</div>
+        <div class="cd-bg-sky-5    cd-p-3 cd-radius-lg cd-text-white cd-text-xs">sky-5</div>
+        <div class="cd-bg-blue-5   cd-p-3 cd-radius-lg cd-text-white cd-text-xs">blue-5</div>
+        <div class="cd-bg-indigo-5 cd-p-3 cd-radius-lg cd-text-white cd-text-xs">indigo-5</div>
+        <div class="cd-bg-violet-5 cd-p-3 cd-radius-lg cd-text-white cd-text-xs">violet-5</div>
+        <div class="cd-bg-purple-5 cd-p-3 cd-radius-lg cd-text-white cd-text-xs">purple-5</div>
+        <div class="cd-bg-fuchsia-5 cd-p-3 cd-radius-lg cd-text-white cd-text-xs">fuchsia-5</div>
+        <div class="cd-bg-pink-5   cd-p-3 cd-radius-lg cd-text-white cd-text-xs">pink-5</div>
+        <div class="cd-bg-rose-5   cd-p-3 cd-radius-lg cd-text-white cd-text-xs">rose-5</div>
+      </div>
+
+      <p class="section-title" style="margin-top:1.5rem">Full shade scale — blue</p>
+      <div class="cd-flex cd-gap-1 cd-flex-wrap">
+        <div class="cd-bg-blue-05 cd-p-2 cd-radius cd-text-blue-9 cd-text-xs" style="min-width:52px;text-align:center">05</div>
+        <div class="cd-bg-blue-1  cd-p-2 cd-radius cd-text-blue-9 cd-text-xs" style="min-width:52px;text-align:center">1</div>
+        <div class="cd-bg-blue-2  cd-p-2 cd-radius cd-text-blue-9 cd-text-xs" style="min-width:52px;text-align:center">2</div>
+        <div class="cd-bg-blue-3  cd-p-2 cd-radius cd-text-blue-9 cd-text-xs" style="min-width:52px;text-align:center">3</div>
+        <div class="cd-bg-blue-4  cd-p-2 cd-radius cd-text-white  cd-text-xs" style="min-width:52px;text-align:center">4</div>
+        <div class="cd-bg-blue-5  cd-p-2 cd-radius cd-text-white  cd-text-xs" style="min-width:52px;text-align:center">5</div>
+        <div class="cd-bg-blue-6  cd-p-2 cd-radius cd-text-white  cd-text-xs" style="min-width:52px;text-align:center">6</div>
+        <div class="cd-bg-blue-7  cd-p-2 cd-radius cd-text-white  cd-text-xs" style="min-width:52px;text-align:center">7</div>
+        <div class="cd-bg-blue-8  cd-p-2 cd-radius cd-text-white  cd-text-xs" style="min-width:52px;text-align:center">8</div>
+        <div class="cd-bg-blue-9  cd-p-2 cd-radius cd-text-white  cd-text-xs" style="min-width:52px;text-align:center">9</div>
+        <div class="cd-bg-blue-95 cd-p-2 cd-radius cd-text-white  cd-text-xs" style="min-width:52px;text-align:center">95</div>
+      </div>
+
+      <p class="section-title" style="margin-top:1.5rem">Semantic colors</p>
+      <div class="cd-flex cd-gap-2 cd-flex-wrap">
+        <div class="cd-bg-default  cd-p-3 cd-radius-lg cd-text-xs" style="border:1px solid #334155;color:#f8fafc">cd-bg-default</div>
+        <div class="cd-bg-subtle   cd-p-3 cd-radius-lg cd-text-xs" style="border:1px solid #334155;color:#f8fafc">cd-bg-subtle</div>
+        <div class="cd-bg-muted    cd-p-3 cd-radius-lg cd-text-xs" style="color:#f8fafc">cd-bg-muted</div>
+        <div class="cd-bg-primary  cd-p-3 cd-radius-lg cd-text-white cd-text-xs">cd-bg-primary</div>
+        <div class="cd-bg-danger   cd-p-3 cd-radius-lg cd-text-white cd-text-xs">cd-bg-danger</div>
+        <div class="cd-bg-success  cd-p-3 cd-radius-lg cd-text-white cd-text-xs">cd-bg-success</div>
+        <div class="cd-bg-warning  cd-p-3 cd-radius-lg cd-text-white cd-text-xs">cd-bg-warning</div>
+        <div class="cd-bg-info     cd-p-3 cd-radius-lg cd-text-white cd-text-xs">cd-bg-info</div>
+        <div class="cd-bg-white    cd-p-3 cd-radius-lg cd-text-xs" style="color:#0f172a">cd-bg-white</div>
+        <div class="cd-bg-black    cd-p-3 cd-radius-lg cd-text-white cd-text-xs">cd-bg-black</div>
+        <div class="cd-bg-transparent cd-p-3 cd-radius-lg cd-text-white cd-text-xs" style="border:1px dashed #475569">cd-bg-transparent</div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         3. LAYOUT — DISPLAY
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">3. Layout — display</p>
+      <div class="cd-flex cd-gap-2 cd-flex-wrap">
+        <span class="cd-block   cd-bg-blue-8 cd-text-blue-3 cd-text-xs cd-p-2 cd-radius" style="width:fit-content">cd-block</span>
+        <span class="cd-inline  cd-bg-blue-8 cd-text-blue-3 cd-text-xs cd-p-2 cd-radius">cd-inline</span>
+        <span class="cd-inline-block cd-bg-blue-8 cd-text-blue-3 cd-text-xs cd-p-2 cd-radius">cd-inline-block</span>
+        <span class="cd-flex    cd-bg-blue-8 cd-text-blue-3 cd-text-xs cd-p-2 cd-radius">cd-flex</span>
+        <span class="cd-grid    cd-bg-blue-8 cd-text-blue-3 cd-text-xs cd-p-2 cd-radius">cd-grid</span>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         4. LAYOUT — FLEXBOX
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">4. Flexbox</p>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-2">cd-flex cd-justify-between cd-items-center</p>
+      <div class="cd-flex cd-justify-between cd-items-center cd-bg-slate-7 cd-p-4 cd-radius-lg cd-mb-4">
+        <div class="cd-bg-blue-5 cd-p-2 cd-radius cd-text-white cd-text-xs">left</div>
+        <div class="cd-bg-blue-5 cd-p-2 cd-radius cd-text-white cd-text-xs">center</div>
+        <div class="cd-bg-blue-5 cd-p-2 cd-radius cd-text-white cd-text-xs">right</div>
+      </div>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-2">cd-flex cd-flex-col cd-gap-2</p>
+      <div class="cd-flex cd-flex-col cd-gap-2 cd-bg-slate-7 cd-p-4 cd-radius-lg cd-mb-4">
+        <div class="cd-bg-violet-5 cd-p-2 cd-radius cd-text-white cd-text-xs">item 1</div>
+        <div class="cd-bg-violet-5 cd-p-2 cd-radius cd-text-white cd-text-xs">item 2</div>
+        <div class="cd-bg-violet-5 cd-p-2 cd-radius cd-text-white cd-text-xs">item 3</div>
+      </div>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-2">cd-flex cd-flex-wrap cd-gap-2</p>
+      <div class="cd-flex cd-flex-wrap cd-gap-2 cd-bg-slate-7 cd-p-4 cd-radius-lg cd-mb-4">
+        <div class="cd-bg-teal-5 cd-p-2 cd-radius cd-text-white cd-text-xs">wraps</div>
+        <div class="cd-bg-teal-5 cd-p-2 cd-radius cd-text-white cd-text-xs">when</div>
+        <div class="cd-bg-teal-5 cd-p-2 cd-radius cd-text-white cd-text-xs">too</div>
+        <div class="cd-bg-teal-5 cd-p-2 cd-radius cd-text-white cd-text-xs">wide</div>
+        <div class="cd-bg-teal-5 cd-p-2 cd-radius cd-text-white cd-text-xs">automatically</div>
+      </div>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-2">cd-center-it (flex + center both axes)</p>
+      <div class="cd-center-it cd-bg-slate-7 cd-radius-lg cd-mb-4" style="height:80px">
+        <div class="cd-bg-pink-5 cd-p-3 cd-radius cd-text-white cd-text-xs">perfectly centered</div>
+      </div>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-2">cd-spread-out (flex + space-between)</p>
+      <div class="cd-spread-out cd-bg-slate-7 cd-p-4 cd-radius-lg cd-mb-4">
+        <div class="cd-bg-orange-5 cd-p-2 cd-radius cd-text-white cd-text-xs">logo</div>
+        <div class="cd-bg-orange-5 cd-p-2 cd-radius cd-text-white cd-text-xs">nav</div>
+        <div class="cd-bg-orange-5 cd-p-2 cd-radius cd-text-white cd-text-xs">cta</div>
+      </div>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-2">Justify content options</p>
+      <div class="cd-flex cd-flex-col cd-gap-2">
+        <div class="cd-flex cd-justify-start   cd-bg-slate-7 cd-p-2 cd-radius-lg cd-gap-2">
+          <div class="cd-bg-slate-5 cd-p-1 cd-radius cd-text-xs cd-text-white" style="min-width:40px;text-align:center">A</div>
+          <div class="cd-bg-slate-5 cd-p-1 cd-radius cd-text-xs cd-text-white" style="min-width:40px;text-align:center">B</div>
+          <span class="cd-text-slate-5 cd-text-xs cd-ml-auto" style="margin-left:auto">cd-justify-start</span>
+        </div>
+        <div class="cd-flex cd-justify-center  cd-bg-slate-7 cd-p-2 cd-radius-lg cd-gap-2">
+          <div class="cd-bg-slate-5 cd-p-1 cd-radius cd-text-xs cd-text-white" style="min-width:40px;text-align:center">A</div>
+          <div class="cd-bg-slate-5 cd-p-1 cd-radius cd-text-xs cd-text-white" style="min-width:40px;text-align:center">B</div>
+          <span class="cd-text-slate-5 cd-text-xs" style="position:absolute;right:2rem">cd-justify-center</span>
+        </div>
+        <div class="cd-flex cd-justify-end     cd-bg-slate-7 cd-p-2 cd-radius-lg cd-gap-2">
+          <span class="cd-text-slate-5 cd-text-xs cd-mr-auto">cd-justify-end</span>
+          <div class="cd-bg-slate-5 cd-p-1 cd-radius cd-text-xs cd-text-white" style="min-width:40px;text-align:center">A</div>
+          <div class="cd-bg-slate-5 cd-p-1 cd-radius cd-text-xs cd-text-white" style="min-width:40px;text-align:center">B</div>
+        </div>
+        <div class="cd-flex cd-justify-between cd-bg-slate-7 cd-p-2 cd-radius-lg">
+          <div class="cd-bg-slate-5 cd-p-1 cd-radius cd-text-xs cd-text-white" style="min-width:40px;text-align:center">A</div>
+          <span class="cd-text-slate-5 cd-text-xs">cd-justify-between</span>
+          <div class="cd-bg-slate-5 cd-p-1 cd-radius cd-text-xs cd-text-white" style="min-width:40px;text-align:center">B</div>
+        </div>
+        <div class="cd-flex cd-justify-evenly  cd-bg-slate-7 cd-p-2 cd-radius-lg">
+          <div class="cd-bg-slate-5 cd-p-1 cd-radius cd-text-xs cd-text-white" style="min-width:40px;text-align:center">A</div>
+          <span class="cd-text-slate-5 cd-text-xs">cd-justify-evenly</span>
+          <div class="cd-bg-slate-5 cd-p-1 cd-radius cd-text-xs cd-text-white" style="min-width:40px;text-align:center">B</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         5. LAYOUT — GRID
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">5. Grid</p>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-2">cd-grid-2</p>
+      <div class="cd-grid-2 cd-gap-3 cd-mb-4">
+        <div class="cd-bg-indigo-8 cd-p-4 cd-radius-lg cd-text-indigo-3 cd-text-sm cd-text-center">col 1</div>
+        <div class="cd-bg-indigo-8 cd-p-4 cd-radius-lg cd-text-indigo-3 cd-text-sm cd-text-center">col 2</div>
+      </div>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-2">cd-grid-3</p>
+      <div class="cd-grid-3 cd-gap-3 cd-mb-4">
+        <div class="cd-bg-violet-8 cd-p-4 cd-radius-lg cd-text-violet-3 cd-text-sm cd-text-center">col 1</div>
+        <div class="cd-bg-violet-8 cd-p-4 cd-radius-lg cd-text-violet-3 cd-text-sm cd-text-center">col 2</div>
+        <div class="cd-bg-violet-8 cd-p-4 cd-radius-lg cd-text-violet-3 cd-text-sm cd-text-center">col 3</div>
+      </div>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-2">cd-grid-4</p>
+      <div class="cd-grid-4 cd-gap-3 cd-mb-4">
+        <div class="cd-bg-purple-8 cd-p-4 cd-radius-lg cd-text-purple-3 cd-text-sm cd-text-center">1</div>
+        <div class="cd-bg-purple-8 cd-p-4 cd-radius-lg cd-text-purple-3 cd-text-sm cd-text-center">2</div>
+        <div class="cd-bg-purple-8 cd-p-4 cd-radius-lg cd-text-purple-3 cd-text-sm cd-text-center">3</div>
+        <div class="cd-bg-purple-8 cd-p-4 cd-radius-lg cd-text-purple-3 cd-text-sm cd-text-center">4</div>
+      </div>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-2">cd-grid-auto (auto-fill minmax 200px)</p>
+      <div class="cd-grid-auto cd-gap-3">
+        <div class="cd-bg-fuchsia-8 cd-p-4 cd-radius-lg cd-text-fuchsia-3 cd-text-sm cd-text-center">auto</div>
+        <div class="cd-bg-fuchsia-8 cd-p-4 cd-radius-lg cd-text-fuchsia-3 cd-text-sm cd-text-center">auto</div>
+        <div class="cd-bg-fuchsia-8 cd-p-4 cd-radius-lg cd-text-fuchsia-3 cd-text-sm cd-text-center">auto</div>
+        <div class="cd-bg-fuchsia-8 cd-p-4 cd-radius-lg cd-text-fuchsia-3 cd-text-sm cd-text-center">auto</div>
+        <div class="cd-bg-fuchsia-8 cd-p-4 cd-radius-lg cd-text-fuchsia-3 cd-text-sm cd-text-center">auto</div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         6. SPACING
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">6. Spacing — padding scale</p>
+      <div class="cd-flex cd-gap-2 cd-flex-wrap cd-items-end">
+        <div class="cd-bg-cyan-8 cd-p-1 cd-radius cd-text-cyan-3 cd-text-xs">p-1</div>
+        <div class="cd-bg-cyan-8 cd-p-2 cd-radius cd-text-cyan-3 cd-text-xs">p-2</div>
+        <div class="cd-bg-cyan-8 cd-p-3 cd-radius cd-text-cyan-3 cd-text-xs">p-3</div>
+        <div class="cd-bg-cyan-8 cd-p-4 cd-radius cd-text-cyan-3 cd-text-xs">p-4</div>
+        <div class="cd-bg-cyan-8 cd-p-5 cd-radius cd-text-cyan-3 cd-text-xs">p-5</div>
+        <div class="cd-bg-cyan-8 cd-p-6 cd-radius cd-text-cyan-3 cd-text-xs">p-6</div>
+        <div class="cd-bg-cyan-8 cd-p-8 cd-radius cd-text-cyan-3 cd-text-xs">p-8</div>
+        <div class="cd-bg-cyan-8 cd-p-10 cd-radius cd-text-cyan-3 cd-text-xs">p-10</div>
+        <div class="cd-bg-cyan-8 cd-p-12 cd-radius cd-text-cyan-3 cd-text-xs">p-12</div>
+      </div>
+
+      <p class="section-title" style="margin-top:1.5rem">Gap scale</p>
+      <div class="cd-flex cd-gap-4 cd-flex-wrap">
+        <div class="cd-flex cd-gap-1 cd-bg-slate-7 cd-p-2 cd-radius-lg">
+          <div class="cd-bg-sky-5 cd-p-2 cd-radius cd-text-xs cd-text-white">gap-1</div>
+          <div class="cd-bg-sky-5 cd-p-2 cd-radius cd-text-xs cd-text-white">B</div>
+        </div>
+        <div class="cd-flex cd-gap-2 cd-bg-slate-7 cd-p-2 cd-radius-lg">
+          <div class="cd-bg-sky-5 cd-p-2 cd-radius cd-text-xs cd-text-white">gap-2</div>
+          <div class="cd-bg-sky-5 cd-p-2 cd-radius cd-text-xs cd-text-white">B</div>
+        </div>
+        <div class="cd-flex cd-gap-4 cd-bg-slate-7 cd-p-2 cd-radius-lg">
+          <div class="cd-bg-sky-5 cd-p-2 cd-radius cd-text-xs cd-text-white">gap-4</div>
+          <div class="cd-bg-sky-5 cd-p-2 cd-radius cd-text-xs cd-text-white">B</div>
+        </div>
+        <div class="cd-flex cd-gap-6 cd-bg-slate-7 cd-p-2 cd-radius-lg">
+          <div class="cd-bg-sky-5 cd-p-2 cd-radius cd-text-xs cd-text-white">gap-6</div>
+          <div class="cd-bg-sky-5 cd-p-2 cd-radius cd-text-xs cd-text-white">B</div>
+        </div>
+        <div class="cd-flex cd-gap-8 cd-bg-slate-7 cd-p-2 cd-radius-lg">
+          <div class="cd-bg-sky-5 cd-p-2 cd-radius cd-text-xs cd-text-white">gap-8</div>
+          <div class="cd-bg-sky-5 cd-p-2 cd-radius cd-text-xs cd-text-white">B</div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         7. SIZING
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">7. Sizing</p>
+      <div class="cd-flex cd-flex-col cd-gap-2">
+        <div class="cd-w-full  cd-bg-green-8 cd-p-2 cd-radius cd-text-green-3 cd-text-xs">cd-w-full (100%)</div>
+        <div class="cd-max-w-xl cd-bg-green-8 cd-p-2 cd-radius cd-text-green-3 cd-text-xs">cd-max-w-xl (36rem max)</div>
+        <div class="cd-max-w-md cd-bg-green-8 cd-p-2 cd-radius cd-text-green-3 cd-text-xs">cd-max-w-md (28rem max)</div>
+        <div class="cd-max-w-sm cd-bg-green-8 cd-p-2 cd-radius cd-text-green-3 cd-text-xs">cd-max-w-sm (24rem max)</div>
+      </div>
+      <div class="cd-flex cd-gap-3 cd-mt-4 cd-items-end">
+        <div class="cd-bg-emerald-8 cd-radius cd-text-emerald-3 cd-text-xs cd-text-center cd-p-2" style="height:40px;width:40px">40px</div>
+        <div class="cd-bg-emerald-8 cd-radius cd-text-emerald-3 cd-text-xs cd-text-center cd-p-2" style="height:60px;width:60px">60px</div>
+        <div class="cd-bg-emerald-8 cd-radius cd-text-emerald-3 cd-text-xs cd-text-center cd-p-2" style="height:80px;width:80px">80px</div>
+        <div class="cd-bg-emerald-8 cd-radius cd-text-emerald-3 cd-text-xs cd-text-center cd-p-2" style="height:100px;width:100px">100px</div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         8. BORDERS
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">8. Borders</p>
+      <div class="cd-flex cd-flex-wrap cd-gap-3 cd-mb-4">
+        <div class="cd-border   cd-p-4 cd-radius-lg cd-text-slate-3 cd-text-sm">cd-border</div>
+        <div class="cd-border-strong cd-p-4 cd-radius-lg cd-text-slate-3 cd-text-sm">cd-border-strong</div>
+        <div class="cd-border-2 cd-p-4 cd-radius-lg cd-text-slate-3 cd-text-sm">cd-border-2</div>
+        <div class="cd-border-t cd-p-4 cd-text-slate-3 cd-text-sm">cd-border-t</div>
+        <div class="cd-border-b cd-p-4 cd-text-slate-3 cd-text-sm">cd-border-b</div>
+        <div class="cd-border-l cd-p-4 cd-text-slate-3 cd-text-sm">cd-border-l</div>
+        <div class="cd-border-r cd-p-4 cd-text-slate-3 cd-text-sm">cd-border-r</div>
+        <div class="cd-border-dashed cd-p-4 cd-radius-lg cd-text-slate-3 cd-text-sm">cd-border-dashed</div>
+        <div class="cd-border-dotted cd-p-4 cd-radius-lg cd-text-slate-3 cd-text-sm">cd-border-dotted</div>
+      </div>
+      <div class="cd-flex cd-flex-wrap cd-gap-3">
+        <div class="cd-border-primary cd-border-2 cd-p-4 cd-radius-lg cd-text-primary cd-text-sm">cd-border-primary</div>
+        <div class="cd-border-danger  cd-border-2 cd-p-4 cd-radius-lg cd-text-danger  cd-text-sm">cd-border-danger</div>
+        <div class="cd-border-success cd-border-2 cd-p-4 cd-radius-lg cd-text-success cd-text-sm">cd-border-success</div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         9. BORDER RADIUS
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">9. Border radius</p>
+      <div class="cd-flex cd-flex-wrap cd-gap-4 cd-items-center">
+        <div class="cd-bg-rose-8 cd-p-4 cd-radius-none  cd-text-rose-3 cd-text-xs cd-text-center" style="width:80px">cd-radius-none</div>
+        <div class="cd-bg-rose-8 cd-p-4 cd-radius-sm    cd-text-rose-3 cd-text-xs cd-text-center" style="width:80px">cd-radius-sm</div>
+        <div class="cd-bg-rose-8 cd-p-4 cd-radius       cd-text-rose-3 cd-text-xs cd-text-center" style="width:80px">cd-radius</div>
+        <div class="cd-bg-rose-8 cd-p-4 cd-radius-lg    cd-text-rose-3 cd-text-xs cd-text-center" style="width:80px">cd-radius-lg</div>
+        <div class="cd-bg-rose-8 cd-p-4 cd-radius-xl    cd-text-rose-3 cd-text-xs cd-text-center" style="width:80px">cd-radius-xl</div>
+        <div class="cd-bg-rose-8 cd-p-4 cd-radius-2xl   cd-text-rose-3 cd-text-xs cd-text-center" style="width:80px">cd-radius-2xl</div>
+        <div class="cd-bg-rose-8 cd-p-4 cd-radius-3xl   cd-text-rose-3 cd-text-xs cd-text-center" style="width:80px">cd-radius-3xl</div>
+        <div class="cd-bg-rose-8 cd-p-4 cd-radius-full  cd-text-rose-3 cd-text-xs cd-text-center" style="width:80px">cd-radius-full</div>
+        <div class="cd-bg-rose-8 cd-p-4 cd-radius-t     cd-text-rose-3 cd-text-xs cd-text-center" style="width:80px">cd-radius-t</div>
+        <div class="cd-bg-rose-8 cd-p-4 cd-radius-b     cd-text-rose-3 cd-text-xs cd-text-center" style="width:80px">cd-radius-b</div>
+        <div class="cd-bg-rose-8 cd-p-4 cd-radius-l     cd-text-rose-3 cd-text-xs cd-text-center" style="width:80px">cd-radius-l</div>
+        <div class="cd-bg-rose-8 cd-p-4 cd-radius-r     cd-text-rose-3 cd-text-xs cd-text-center" style="width:80px">cd-radius-r</div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         10. SHADOWS
+    ============================================================ -->
+    <div class="cd-bg-slate-5 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title" style="color:#94a3b8;border-color:#94a3b8">10. Shadows (visible on light bg)</p>
+      <div class="cd-flex cd-flex-wrap cd-gap-6 cd-items-center">
+        <div class="cd-bg-white cd-p-6 cd-radius-xl cd-shadow-none cd-text-slate-7 cd-text-xs cd-text-center" style="min-width:100px">cd-shadow-none</div>
+        <div class="cd-bg-white cd-p-6 cd-radius-xl cd-shadow-sm   cd-text-slate-7 cd-text-xs cd-text-center" style="min-width:100px">cd-shadow-sm</div>
+        <div class="cd-bg-white cd-p-6 cd-radius-xl cd-shadow      cd-text-slate-7 cd-text-xs cd-text-center" style="min-width:100px">cd-shadow</div>
+        <div class="cd-bg-white cd-p-6 cd-radius-xl cd-shadow-lg   cd-text-slate-7 cd-text-xs cd-text-center" style="min-width:100px">cd-shadow-lg</div>
+        <div class="cd-bg-white cd-p-6 cd-radius-xl cd-shadow-xl   cd-text-slate-7 cd-text-xs cd-text-center" style="min-width:100px">cd-shadow-xl</div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         11. POSITIONING
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">11. Positioning</p>
+      <div class="cd-relative cd-bg-slate-7 cd-radius-xl cd-mb-4" style="height:120px">
+        <div class="cd-absolute cd-top-0 cd-left-0 cd-bg-red-5 cd-p-2 cd-radius cd-text-white cd-text-xs">top-left</div>
+        <div class="cd-absolute cd-top-0 cd-right-0 cd-bg-blue-5 cd-p-2 cd-radius cd-text-white cd-text-xs">top-right</div>
+        <div class="cd-dead-center cd-bg-green-5 cd-p-2 cd-radius cd-text-white cd-text-xs">cd-dead-center</div>
+        <div class="cd-absolute cd-bottom-0 cd-left-0 cd-bg-orange-5 cd-p-2 cd-radius cd-text-white cd-text-xs">bottom-left</div>
+        <div class="cd-absolute cd-bottom-0 cd-right-0 cd-bg-purple-5 cd-p-2 cd-radius cd-text-white cd-text-xs">bottom-right</div>
+      </div>
+      <div class="cd-flex cd-gap-2 cd-flex-wrap">
+        <span class="cd-bg-slate-7 cd-text-slate-3 cd-text-xs cd-p-2 cd-radius">cd-static</span>
+        <span class="cd-bg-slate-7 cd-text-slate-3 cd-text-xs cd-p-2 cd-radius">cd-relative</span>
+        <span class="cd-bg-slate-7 cd-text-slate-3 cd-text-xs cd-p-2 cd-radius">cd-absolute</span>
+        <span class="cd-bg-slate-7 cd-text-slate-3 cd-text-xs cd-p-2 cd-radius">cd-fixed</span>
+        <span class="cd-bg-slate-7 cd-text-slate-3 cd-text-xs cd-p-2 cd-radius">cd-sticky</span>
+        <span class="cd-bg-slate-7 cd-text-slate-3 cd-text-xs cd-p-2 cd-radius">cd-stick-top</span>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         12. OPACITY
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">12. Opacity</p>
+      <div class="cd-flex cd-gap-3 cd-items-center cd-flex-wrap">
+        <div class="cd-bg-blue-5 cd-opacity-100 cd-p-4 cd-radius-lg cd-text-white cd-text-xs cd-text-center">cd-opacity-100</div>
+        <div class="cd-bg-blue-5 cd-opacity-75  cd-p-4 cd-radius-lg cd-text-white cd-text-xs cd-text-center">cd-opacity-75</div>
+        <div class="cd-bg-blue-5 cd-opacity-50  cd-p-4 cd-radius-lg cd-text-white cd-text-xs cd-text-center">cd-opacity-50</div>
+        <div class="cd-bg-blue-5 cd-opacity-25  cd-p-4 cd-radius-lg cd-text-white cd-text-xs cd-text-center">cd-opacity-25</div>
+        <div class="cd-bg-blue-5 cd-opacity-0   cd-p-4 cd-radius-lg cd-text-white cd-text-xs cd-text-center">cd-opacity-0</div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         13. OVERFLOW
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">13. Overflow</p>
+      <div class="cd-flex cd-gap-4">
+        <div>
+          <p class="cd-text-slate-5 cd-text-xs cd-mb-2">cd-overflow-hidden</p>
+          <div class="cd-overflow-hidden cd-bg-slate-7 cd-radius-lg" style="width:120px;height:60px">
+            <div style="width:200px;height:80px;background:#6366f1;border-radius:8px"></div>
+          </div>
+        </div>
+        <div>
+          <p class="cd-text-slate-5 cd-text-xs cd-mb-2">cd-overflow-auto</p>
+          <div class="cd-overflow-auto cd-bg-slate-7 cd-radius-lg" style="width:120px;height:60px">
+            <div style="width:200px;height:80px;background:#10b981;border-radius:8px"></div>
+          </div>
+        </div>
+        <div>
+          <p class="cd-text-slate-5 cd-text-xs cd-mb-2">cd-overflow-x-auto</p>
+          <div class="cd-overflow-x-auto cd-bg-slate-7 cd-radius-lg" style="width:120px;height:60px">
+            <div style="width:200px;height:50px;background:#f59e0b;border-radius:8px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         14. INTERACTIVE STATES
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">14. Interactive states (hover over these)</p>
+      <div class="cd-flex cd-flex-wrap cd-gap-4">
+        <div class="cd-bg-blue-7 cd-hover-lift   cd-smooth cd-p-4 cd-radius-xl cd-text-blue-3 cd-text-sm cd-clickable">cd-hover-lift ↑</div>
+        <div class="cd-bg-blue-7 cd-hover-lift-lg cd-smooth cd-p-4 cd-radius-xl cd-text-blue-3 cd-text-sm cd-clickable">cd-hover-lift-lg ↑↑</div>
+        <div class="cd-bg-blue-7 cd-hover-scale  cd-smooth cd-p-4 cd-radius-xl cd-text-blue-3 cd-text-sm cd-clickable">cd-hover-scale ⤢</div>
+        <div class="cd-bg-blue-7 cd-hover-dim    cd-smooth cd-p-4 cd-radius-xl cd-text-blue-3 cd-text-sm cd-clickable">cd-hover-dim 🌑</div>
+        <div class="cd-bg-blue-7 cd-hover-bright cd-smooth cd-p-4 cd-radius-xl cd-text-blue-3 cd-text-sm cd-clickable">cd-hover-bright ☀️</div>
+        <div class="cd-bg-green-7 cd-press cd-smooth cd-p-4 cd-radius-xl cd-text-green-3 cd-text-sm cd-clickable">cd-press (click me)</div>
+        <div class="cd-cant-click cd-bg-slate-7 cd-p-4 cd-radius-xl cd-text-slate-5 cd-text-sm">cd-cant-click</div>
+      </div>
+
+      <p class="section-title" style="margin-top:1.5rem">Transition speeds</p>
+      <div class="cd-flex cd-gap-4 cd-flex-wrap">
+        <div class="cd-bg-violet-7 cd-hover-scale cd-fast   cd-p-4 cd-radius-xl cd-text-violet-3 cd-text-sm cd-clickable">cd-fast</div>
+        <div class="cd-bg-violet-7 cd-hover-scale cd-smooth cd-p-4 cd-radius-xl cd-text-violet-3 cd-text-sm cd-clickable">cd-smooth</div>
+        <div class="cd-bg-violet-7 cd-hover-scale cd-slow   cd-p-4 cd-radius-xl cd-text-violet-3 cd-text-sm cd-clickable">cd-slow</div>
+        <div class="cd-bg-violet-7 cd-hover-scale cd-bouncy cd-p-4 cd-radius-xl cd-text-violet-3 cd-text-sm cd-clickable">cd-bouncy</div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         15. ANIMATIONS
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">15. Animations</p>
+      <div class="cd-flex cd-flex-wrap cd-gap-4">
+        <div class="cd-animate-fade-in  cd-bg-pink-8 cd-p-4 cd-radius-xl cd-text-pink-3 cd-text-xs cd-text-center">cd-animate-fade-in</div>
+        <div class="cd-animate-slide-up cd-bg-pink-8 cd-p-4 cd-radius-xl cd-text-pink-3 cd-text-xs cd-text-center">cd-animate-slide-up</div>
+        <div class="cd-animate-slide-down cd-bg-pink-8 cd-p-4 cd-radius-xl cd-text-pink-3 cd-text-xs cd-text-center">cd-animate-slide-down</div>
+        <div class="cd-animate-pop-in   cd-bg-pink-8 cd-p-4 cd-radius-xl cd-text-pink-3 cd-text-xs cd-text-center">cd-animate-pop-in</div>
+        <div class="cd-animate-spin     cd-bg-amber-8 cd-p-4 cd-radius-xl cd-text-amber-3 cd-text-xs cd-text-center" style="width:80px;height:80px;display:flex;align-items:center;justify-content:center">cd-animate-spin</div>
+        <div class="cd-animate-pulse    cd-bg-amber-8 cd-p-4 cd-radius-xl cd-text-amber-3 cd-text-xs cd-text-center">cd-animate-pulse</div>
+        <div class="cd-animate-bounce   cd-bg-amber-8 cd-p-4 cd-radius-xl cd-text-amber-3 cd-text-xs cd-text-center">cd-animate-bounce</div>
+        <div class="cd-animate-ping     cd-bg-red-8   cd-p-4 cd-radius-xl cd-text-red-3   cd-text-xs cd-text-center">cd-animate-ping</div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         16. MISC UTILITIES
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">16. Misc utilities</p>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-2">Aspect ratios</p>
+      <div class="cd-flex cd-gap-4 cd-mb-6">
+        <div class="cd-aspect-square  cd-bg-teal-8 cd-radius-lg cd-text-teal-3 cd-text-xs cd-center-it" style="width:80px">1:1</div>
+        <div class="cd-aspect-video   cd-bg-teal-8 cd-radius-lg cd-text-teal-3 cd-text-xs cd-center-it" style="width:140px">16:9</div>
+        <div class="cd-aspect-photo   cd-bg-teal-8 cd-radius-lg cd-text-teal-3 cd-text-xs cd-center-it" style="width:106px">4:3</div>
+      </div>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-2">Object fit</p>
+      <div class="cd-flex cd-gap-4 cd-mb-6">
+        <div style="width:120px;height:80px;overflow:hidden;border-radius:8px">
+          <img src="https://picsum.photos/300/200" class="cd-object-cover cd-w-full cd-h-full" alt="cover">
+        </div>
+        <div style="width:120px;height:80px;overflow:hidden;border-radius:8px;background:#1e293b">
+          <img src="https://picsum.photos/300/200" class="cd-object-contain cd-w-full cd-h-full" alt="contain">
+        </div>
+      </div>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-2">Visibility</p>
+      <div class="cd-flex cd-gap-4 cd-mb-6">
+        <div class="cd-visible   cd-bg-green-8 cd-p-3 cd-radius cd-text-green-3 cd-text-xs">cd-visible</div>
+        <div class="cd-invisible cd-bg-red-8   cd-p-3 cd-radius cd-text-red-3   cd-text-xs">cd-invisible (hidden but takes space)</div>
+        <div class="cd-bg-slate-6 cd-p-3 cd-radius cd-text-slate-3 cd-text-xs">← invisible div was here</div>
+      </div>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-2">User select & pointer events</p>
+      <div class="cd-flex cd-gap-4">
+        <div class="cd-select-none cd-bg-slate-7 cd-p-3 cd-radius cd-text-slate-3 cd-text-xs">cd-select-none (can't select text)</div>
+        <div class="cd-select-all  cd-bg-slate-7 cd-p-3 cd-radius cd-text-slate-3 cd-text-xs">cd-select-all (click selects all)</div>
+        <div class="cd-pointer-none cd-bg-slate-7 cd-p-3 cd-radius cd-text-slate-3 cd-text-xs" style="opacity:0.5">cd-pointer-none</div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         17. DIVIDE
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">17. Divide — borders between children</p>
+      <div class="cd-flex cd-flex-col cd-divide-y cd-bg-slate-7 cd-radius-xl" style="overflow:hidden">
+        <div class="cd-p-4 cd-text-slate-3 cd-text-sm">First item</div>
+        <div class="cd-p-4 cd-text-slate-3 cd-text-sm">Second item</div>
+        <div class="cd-p-4 cd-text-slate-3 cd-text-sm">Third item</div>
+        <div class="cd-p-4 cd-text-slate-3 cd-text-sm">Fourth item</div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         18. INLINE ARBITRARY VALUES — THE PARSER
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">18. Inline arbitrary values — () syntax</p>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-3">Custom colors</p>
+      <div class="cd-flex cd-gap-3 cd-flex-wrap cd-mb-6">
+        <div class="cd-p-4 cd-rounded-(16px) cd-text-white cd-font-bold cd-text-sm" style="background:#6366f1">cd-bg-(#6366f1)</div>
+        <div class="cd-p-4 cd-rounded-(16px) cd-text-white cd-font-bold cd-text-sm" style="background:#10b981">cd-bg-(#10b981)</div>
+        <div class="cd-p-4 cd-rounded-(16px) cd-text-white cd-font-bold cd-text-sm" style="background:#f43f5e">cd-bg-(#f43f5e)</div>
+        <div class="cd-p-4 cd-rounded-(16px) cd-text-white cd-font-bold cd-text-sm" style="background:oklch(70% 0.2 180)">cd-bg-(oklch(70% 0.2 180))</div>
+      </div>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-3">Custom sizes</p>
+      <div class="cd-flex cd-gap-3 cd-items-end cd-mb-6">
+        <div class="cd-bg-blue-7 cd-text-blue-3 cd-text-xs cd-center-it" style="width:60px;height:60px;border-radius:8px">60px</div>
+        <div class="cd-bg-blue-7 cd-text-blue-3 cd-text-xs cd-center-it" style="width:100px;height:100px;border-radius:12px">100px</div>
+        <div class="cd-bg-blue-7 cd-text-blue-3 cd-text-xs cd-center-it" style="width:150px;height:60px;border-radius:8px">150x60px</div>
+      </div>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-3">Custom shadows & gradients</p>
+      <div class="cd-flex cd-gap-3 cd-flex-wrap">
+        <div class="cd-p-6 cd-radius-xl cd-text-white cd-text-sm" style="background:linear-gradient(to right, #6366f1, #8b5cf6)">cd-gradient-(to-r, #6366f1, #8b5cf6)</div>
+        <div class="cd-p-6 cd-radius-xl cd-text-white cd-text-sm" style="background:linear-gradient(135deg, #f43f5e, #f97316)">cd-gradient-(135deg, #f43f5e, #f97316)</div>
+        <div class="cd-p-6 cd-radius-xl cd-text-white cd-text-sm" style="background:radial-gradient(circle, #06b6d4, #3b82f6)">cd-radial-(circle, #06b6d4, #3b82f6)</div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         19. RESPONSIVE
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">19. Responsive — resize browser to see changes</p>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-3">Grid: 1 col → 2 col → 3 col → 4 col</p>
+      <div class="cd-grid cd-sm:grid-2 cd-lg:grid-3 cd-xl:grid-4 cd-gap-3 cd-mb-6">
+        <div class="cd-bg-indigo-8 cd-p-4 cd-radius-lg cd-text-indigo-3 cd-text-xs cd-text-center">Card 1</div>
+        <div class="cd-bg-indigo-8 cd-p-4 cd-radius-lg cd-text-indigo-3 cd-text-xs cd-text-center">Card 2</div>
+        <div class="cd-bg-indigo-8 cd-p-4 cd-radius-lg cd-text-indigo-3 cd-text-xs cd-text-center">Card 3</div>
+        <div class="cd-bg-indigo-8 cd-p-4 cd-radius-lg cd-text-indigo-3 cd-text-xs cd-text-center">Card 4</div>
+      </div>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-3">Stack → side by side</p>
+      <div class="cd-flex cd-flex-col cd-md:flex-row cd-gap-4 cd-mb-6">
+        <div class="cd-bg-teal-8 cd-flex-1 cd-p-4 cd-radius-lg cd-text-teal-3 cd-text-xs cd-text-center">stacks on phone</div>
+        <div class="cd-bg-teal-8 cd-flex-1 cd-p-4 cd-radius-lg cd-text-teal-3 cd-text-xs cd-text-center">side by side on tablet+</div>
+      </div>
+
+      <p class="cd-text-slate-5 cd-text-xs cd-mb-3">Show / hide per breakpoint</p>
+      <div class="cd-flex cd-gap-2 cd-flex-wrap">
+        <span class="cd-bg-red-8    cd-text-red-3    cd-text-xs cd-p-2 cd-radius cd-phone:block  cd-sm:hidden">📱 phone only</span>
+        <span class="cd-bg-amber-8  cd-text-amber-3  cd-text-xs cd-p-2 cd-radius cd-hidden cd-sm:block cd-md:hidden">sm only</span>
+        <span class="cd-bg-yellow-8 cd-text-yellow-3 cd-text-xs cd-p-2 cd-radius cd-hidden cd-md:block cd-lg:hidden">tablet only</span>
+        <span class="cd-bg-green-8  cd-text-green-3  cd-text-xs cd-p-2 cd-radius cd-hidden cd-lg:block cd-xl:hidden">laptop only</span>
+        <span class="cd-bg-blue-8   cd-text-blue-3   cd-text-xs cd-p-2 cd-radius cd-hidden cd-xl:block">desktop only</span>
+        <span class="cd-bg-purple-8 cd-text-purple-3 cd-text-xs cd-p-2 cd-radius cd-block  cd-lg:hidden">mobile &amp; tablet</span>
+        <span class="cd-bg-pink-8   cd-text-pink-3   cd-text-xs cd-p-2 cd-radius cd-hidden cd-md:block">tablet &amp; up</span>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         20. Z-INDEX
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">20. Z-index scale</p>
+      <div class="cd-relative" style="height:100px">
+        <div class="cd-absolute cd-z-base    cd-bg-red-8    cd-p-3 cd-radius cd-text-red-3    cd-text-xs" style="top:0;left:0">z-base (0)</div>
+        <div class="cd-absolute cd-z-raised  cd-bg-orange-8 cd-p-3 cd-radius cd-text-orange-3 cd-text-xs" style="top:10px;left:60px">z-raised (10)</div>
+        <div class="cd-absolute cd-z-overlay cd-bg-green-8  cd-p-3 cd-radius cd-text-green-3  cd-text-xs" style="top:20px;left:120px">z-overlay (300)</div>
+        <div class="cd-absolute cd-z-modal   cd-bg-blue-8   cd-p-3 cd-radius cd-text-blue-3   cd-text-xs" style="top:30px;left:210px">z-modal (400)</div>
+        <div class="cd-absolute cd-z-toast   cd-bg-purple-8 cd-p-3 cd-radius cd-text-purple-3 cd-text-xs" style="top:40px;left:300px">z-toast (500)</div>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         21. CONTAINER
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-8">
+      <p class="section-title">21. Container</p>
+      <div class="cd-container" style="border:1px dashed #475569;padding-top:1rem;padding-bottom:1rem">
+        <p class="cd-text-slate-3 cd-text-sm">This is inside cd-container — max-width 72rem, centered, auto horizontal padding</p>
+      </div>
+    </div>
+
+
+    <!-- ============================================================
+         22. SCREEN READER
+    ============================================================ -->
+    <div class="cd-bg-slate-8 cd-radius-2xl cd-p-8 cd-mb-16">
+      <p class="section-title">22. Accessibility</p>
+      <div class="cd-flex cd-gap-4">
+        <button class="cd-bg-blue-5 cd-text-white cd-p-3 cd-radius-lg cd-clickable cd-focus-ring cd-smooth cd-hover-lift" style="border:none">
+          cd-focus-ring (tab to me)
+        </button>
+        <span class="cd-sr-only">This is visually hidden but screen readers can see it</span>
+        <div class="cd-bg-slate-7 cd-p-3 cd-radius-lg cd-text-slate-4 cd-text-xs">cd-sr-only is next to me but invisible</div>
+      </div>
+    </div>
+
+
+  </div><!-- end container -->
 
 
   <script src="../src/utils/inline-parser.js"></script>
